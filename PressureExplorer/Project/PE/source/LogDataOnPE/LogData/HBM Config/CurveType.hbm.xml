@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.LogData.CurveType, RWeb6.BO.LogData" table="Log_CurveType" dynamic-update="false">
+    <id name="ID" column="CurveTypeID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+		<property name="Description" column="Description"  />
+    <!--<property name="UnitType" column="UnitGroup" class="RWeb6.FW.Units.UnitCategory, RWeb6.FW.Units"/>-->
+    <many-to-one name="UnitType" class="RWeb6.FW.Units.UnitCategory, RWeb6.FW.Units" column="UnitGroup" />
+    <property name="Type" column="Type" type="String" />
+    <property name="Name" column="Name" type="String" />
+    
+	</class>
+</hibernate-mapping>

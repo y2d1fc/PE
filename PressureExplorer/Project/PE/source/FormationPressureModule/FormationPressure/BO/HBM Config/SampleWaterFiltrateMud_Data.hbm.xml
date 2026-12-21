@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.SampleWaterFiltrateMud_Data, RWeb6.FormationPressure" table="tblWLWSamples" dynamic-update="false">
+    <id name="ID" column="WFSAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="SampleTable" class="RWeb6.BO.FormationPressure.SampleTable, RWeb6.FormationPressure" column="WSAuto" cascade="none" not-null="false" />
+    <!--<many-to-one name="SampleTypeDropDown" class="RWeb6.BO.FormationPressure.SampleType, RWeb6.FormationPressure" column="Sample_type" cascade="none" not-null="false" />-->
+    <property name="SampleType" column="Sample_type" />
+    <property name="SampleNo" column="SampleNo" />
+    <component name="Volume" class="RWeb6.FW.Units.QtyVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="vol" />
+    </component>
+    <component name="Density" class="RWeb6.FW.Units.QtyDensityLiquid, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="density" />
+    </component>
+    <property name="Colour" column="colour" />
+    <property name="Fluor" column="fluor" />
+    <component name="NO3" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="NO3" />
+    </component>
+    <property name="PH" column="pH" />
+    <component name="CL" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Cl" />
+    </component>
+    <component name="K" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="K" />
+    </component>
+    <property name="Tracer" column="tracer" /> 
+    <component name="RW" class="RWeb6.FW.Units.QtyVoltage, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Rw" />
+    </component>
+    <component name="RWTemp" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="RwTemp" />
+    </component>
+    <property name="Comments" column="comments" />
+  </class>
+</hibernate-mapping>

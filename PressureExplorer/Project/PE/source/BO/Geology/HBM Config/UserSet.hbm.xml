@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Geology.UserSet, RWeb6.BO.Geology" table="LU_UserSet" dynamic-update="false">
+		<!--
+		<composite-id>
+			<key-property name="ID" column="UserSetID" />
+			<key-property name="DataSourceID" column="DataSourceID" />
+		</composite-id>
+		-->
+		<id name="ID" column="UserSetID" type="Int32" unsaved-value="none">
+			<generator class="assigned"/>
+		</id>
+    <property name="DataSourceID" column="DataSourceID" />
+		<property name="UserSetName" column="UserSetName" />
+		<property name="UserSetDescription" column="UserSetDescription" />
+	</class>
+</hibernate-mapping>

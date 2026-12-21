@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Contractors.ContractorData, RWeb6.Contractors" table="Contractors_Table" dynamic-update="false">
+    <id name="ID" column="WCAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="HoleID" cascade="none" not-null="false" />
+    <many-to-one name="ContractorTypeLink" class="RWeb6.BO.Contractors.ContractorTypeLink, RWeb6.Contractors" column="ContractorTypeLinkID" cascade="none" not-null="false" />
+    <!--<component name="ContractorTypeLink" class="RWeb6.BO.Contractors.ContractorTypeLink, RWeb6.Contractors">
+      <property name="Contractor" column="ContractorID" />
+      <property name="ContractorType" column="ContractorTypeID" />
+    </component>-->
+    <property name="Sequence" column="Seq" />  
+		<property name="EquipmentName" column="Equipment_Name" />
+    <property name="EquipmentNumber" column="Equipment_Number" />
+	</class>
+</hibernate-mapping>

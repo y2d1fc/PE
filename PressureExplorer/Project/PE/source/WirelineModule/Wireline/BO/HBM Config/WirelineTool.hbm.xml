@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Wireline.WirelineTool, RWeb6.Wireline" table="Wireline_Pressure_Header_Table" dynamic-update="false">
+	  <id name="ID" column="WPHAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+		  <generator class="guid" />
+	  </id>
+	  <many-to-one name="WirelineRun" class="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" column="WRAuto" cascade="none" not-null="false" />
+	  <property name="ToolType" column="Tool_Type"/>
+	  <property name="ProbeType" column="Probe_Type"/>
+	  <property name="ToolConfiguration" column="Tool_Configuration"/>
+	  <component name="ProbeDiameter" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="Probe_Diameter"/>
+	  </component>
+	  <property name="QuartzGaugeType" column="Quartz_Gauge_Type"/>
+	  <property name="StrainGaugeType" column="Strain_Gauge_Type"/>
+	  <property name="Comments" column="Comments" type="StringClob"/>
+	</class>
+</hibernate-mapping>

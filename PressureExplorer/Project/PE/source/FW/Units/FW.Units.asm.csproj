@@ -1,0 +1,242 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ApplicationIcon>
+    </ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>RWeb6.FW.Units</AssemblyName>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <DelaySign>false</DelaySign>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RWeb6.FW.Units</RootNamespace>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+    <StartupObject>
+    </StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>..\..\..\output.new\Debug\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>..\..\..\output.new\Release\</OutputPath>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>TRACE</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>false</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>true</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FW.Persistence.Interface, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Infrastructure.Interface, Version=6.0.0.48, Culture=neutral, processorArchitecture=MSIL">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="RWeb6.FW.Persistence, Version=6.0.0.48, Culture=neutral, processorArchitecture=MSIL">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Name>System</Name>
+    </Reference>
+    <Reference Include="System.Data">
+      <Name>System.Data</Name>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Name>System.XML</Name>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HBM Config\Unit.hbm.xml" />
+    <EmbeddedResource Include="HBM Config\UnitCategory.hbm.xml" />
+    <EmbeddedResource Include="HBM Config\UnitConversion.hbm.xml" />
+    <EmbeddedResource Include="HBM Config\UnitPreference.hbm.xml" />
+    <Compile Include="AssemblyVersionInfo.cs" />
+    <Compile Include="Datum.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyAngle.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyAngleBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyAngleDegree.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyAngularVelocity.cs" />
+    <Compile Include="QtyBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyDensityLiquid.cs" />
+    <Compile Include="QtyDiameter.cs" />
+    <Compile Include="QtyDimensionless.cs" />
+    <Compile Include="QtyFlowRateVolumeBasis.cs" />
+    <Compile Include="QtyForce.cs" />
+    <Compile Include="QtyMass.cs" />
+    <Compile Include="QtyPlaneAngle.cs" />
+    <Compile Include="QtyPowerPerArea.cs" />
+    <Compile Include="QtySlowVelocity.cs" />
+    <Compile Include="QtyStress.cs" />
+    <Compile Include="QtyTorque.cs" />
+    <Compile Include="QtyTypeDescriptor.cs" />
+    <Compile Include="QtyConverter.cs" />
+    <Compile Include="QtyDensity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyElapsedTime.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyHeight.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyLength.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyMassPerVolume.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyMBearing.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyMDepth.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyMobility.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyMudViscosity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyPercentage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyPPM.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyPressure.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyPressureGradient.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyResistivity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyTemperature.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyTVDepth.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyTypeDescriptorProvider.cs" />
+    <Compile Include="QtyVelocity.cs" />
+    <Compile Include="QtyViscosity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyVoltage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyVolume.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="QtyVolumePerVolume.cs" />
+    <Compile Include="QtyWeight.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Unit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitCategory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitChangedEventArgs.cs" />
+    <Compile Include="UnitConversion.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitNotFoundException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitPreference.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitPreferenceConfigurableAttribute.cs" />
+    <Compile Include="UnitPreferenceConfigurationPermissionAttribute.cs" />
+    <Compile Include="UnitPreferenceNotFoundException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UnitSetter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ValueChangedEventArgs.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+</Project>

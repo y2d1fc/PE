@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <!--<class name="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" table="Wireline_Run_Table" dynamic-update="false">-->
+  <class name="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" table="VW_Run_Full" mutable="false" dynamic-update="false">
+		<id name="ID" column="WRAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+    
+		<many-to-one name="WirelineSuite" class="RWeb6.BO.Wireline.WirelineSuite, RWeb6.Wireline" column="WHAuto" cascade="none" not-null="false" />
+    
+		<property name="RunNumber" column="Run_Number" />
+		<component name="LogFromDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Log_From_Depth" />
+    </component>
+    <component name="LogToDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" type="Double" column="Log_To_Depth" />
+    </component>
+    <component name="RepeatFromDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" type="Double" column="Repeat_From_Depth" />
+    </component>
+    <component name="RepeatToDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" column="Repeat_To_Depth" type="Double" />		
+		</component>
+		<property name="Comments" column="Comments" type="StringClob" />
+		<property name="RunDate" column="Run_Date" type="DateTime" /> 
+		<property name="ToolString" column="Tool_String" />
+		<property name="DateTimeOnBottom" column="Date_Time_On_Bottom" type="DateTime" /> 
+		<component name="MaxBHT" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Max_BHT" />
+    </component>
+    <component name="MaxBHTDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" column="MaxBHTDepth" type="Double" />		
+		</component>
+		<property name="IsForHorner" column="Useforhorner" />
+    
+		<many-to-one name="WirelineMud" class="RWeb6.BO.Wireline.WirelineMud, RWeb6.Wireline" column="WMAuto" cascade="none" not-null="false" />
+		<property name="Sequence" column="Seq" />
+
+    <property name="RunType" column="Run_Type" />
+    <!--<property name="VHoleId" column="V_HoleId" type="Guid" />-->
+
+    <bag name="WirelineTool" cascade="delete" lazy="true" inverse="true">
+      <key column="WRAuto" />
+      <one-to-many class="RWeb6.BO.Wireline.WirelineTool, RWeb6.Wireline" />
+    </bag>
+
+    
+  </class>
+</hibernate-mapping>

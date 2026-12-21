@@ -1,0 +1,351 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{84FAF437-6243-4FB7-A936-DA51CACC53A0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb.LogDataOnPE</RootNamespace>
+    <AssemblyName>LogDataOnPE</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics.Practices.CompositeUI.WinForms, Version=1.0.20063.53, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\Infragistics.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics2.Excel.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.Misc.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDataSource.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDock.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.ExcelExport.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinListView.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinStatusBar.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinToolbars.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TeeChart, Version=2.0.2586.24039, Culture=neutral, PublicKeyToken=9c8126276c77bdb7, processorArchitecture=MSIL" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyVersionInfo.cs" />
+    <Compile Include="DBWorkItemController.cs" />
+    <Compile Include="LasWorkItemController.cs" />
+    <Compile Include="LogDataRootWorkItemController.cs" />
+    <Compile Include="Module.cs" />
+    <Compile Include="ModuleController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\LasFileCurveProvider.cs" />
+    <Compile Include="Services\RWebDBCurveProvider.cs" />
+    <Compile Include="Views\CurveChart.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveChart.Designer.cs">
+      <DependentUpon>CurveChart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveChart.GeneratedCode.cs">
+      <DependentUpon>CurveChart.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveChartPresenter.cs" />
+    <Compile Include="Views\CurveChartPresenter.GeneratedCode.cs">
+      <DependentUpon>CurveChartPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveGridView\CurveGridView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveGridView\CurveGridView.Designer.cs">
+      <DependentUpon>CurveGridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveGridView\CurveGridView.GeneratedCode.cs">
+      <DependentUpon>CurveGridView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveGridView\CurveGridViewPresenter.cs" />
+    <Compile Include="Views\CurveGridView\CurveGridViewPresenter.GeneratedCode.cs">
+      <DependentUpon>CurveGridViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveGridView\ICurveGridView.cs" />
+    <Compile Include="Views\CurveList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveList.Designer.cs">
+      <DependentUpon>CurveList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveList.GeneratedCode.cs">
+      <DependentUpon>CurveList.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveListPresenter.cs" />
+    <Compile Include="Views\CurveListPresenter.GeneratedCode.cs">
+      <DependentUpon>CurveListPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveMerge\CurveMerge.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveMerge\CurveMerge.Designer.cs">
+      <DependentUpon>CurveMerge.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveMerge\CurveMerge.GeneratedCode.cs">
+      <DependentUpon>CurveMerge.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveMerge\CurveMergePresenter.cs" />
+    <Compile Include="Views\CurveMerge\CurveMergePresenter.GeneratedCode.cs">
+      <DependentUpon>CurveMergePresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveMerge\ICurveMerge.cs" />
+    <Compile Include="Views\CurveSplit\CurveSplit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveSplit\CurveSplit.Designer.cs">
+      <DependentUpon>CurveSplit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveSplit\CurveSplit.GeneratedCode.cs">
+      <DependentUpon>CurveSplit.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\CurveSplit\CurveSplitPresenter.cs" />
+    <Compile Include="Views\CurveSplit\CurveSplitPresenter.GeneratedCode.cs">
+      <DependentUpon>CurveSplitPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CurveSplit\ICurveSplit.cs" />
+    <Compile Include="Views\ICurveChart.cs" />
+    <Compile Include="Views\ICurveList.cs" />
+    <Compile Include="Views\ILoadFormatView.cs" />
+    <Compile Include="Views\ISaveFormatView.cs" />
+    <Compile Include="Views\LoadFormatView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\LoadFormatView.Designer.cs">
+      <DependentUpon>LoadFormatView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\LoadFormatView.GeneratedCode.cs">
+      <DependentUpon>LoadFormatView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\LoadFormatViewPresenter.cs" />
+    <Compile Include="Views\LoadFormatViewPresenter.GeneratedCode.cs">
+      <DependentUpon>LoadFormatViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SaveFormatView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\SaveFormatView.Designer.cs">
+      <DependentUpon>SaveFormatView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SaveFormatView.GeneratedCode.cs">
+      <DependentUpon>SaveFormatView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\SaveFormatViewPresenter.cs" />
+    <Compile Include="Views\SaveFormatViewPresenter.GeneratedCode.cs">
+      <DependentUpon>SaveFormatViewPresenter.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SolutionDir)\Source\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{ebe5d200-3f18-4ca9-8d55-2054460e2a72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FormationPressureModule\FormationPressure.Interface\FormationPressure.Interface.csproj">
+      <Project>{1917CADB-6182-4084-AC2A-DFFDEDF89CFC}</Project>
+      <Name>FormationPressure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FormationPressureModule\FormationPressure\FormationPressure.csproj">
+      <Project>{6851E183-16A6-4F38-8CCD-DE2953FD6AF7}</Project>
+      <Name>FormationPressure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Administration\FW.Administration.csproj">
+      <Project>{6732E7CF-AA4F-433B-B744-5A74A0AB05D6}</Project>
+      <Name>FW.Administration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence.Interface\FW.Persistence.Interface.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Templates\FW.Templates.csproj">
+      <Project>{09749318-6474-4386-996D-F2C669C59924}</Project>
+      <Name>FW.Templates</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Units\FW.Units.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Library\Infrastructure.Library.csproj">
+      <Project>{625380F7-F3AC-45BF-B680-DBC607784AC2}</Project>
+      <Name>Infrastructure.Library</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Security\Infrastructure.Security\Infrastructure.Security.RWeb6Security.csproj">
+      <Project>{2594643B-1720-44EA-B0A0-16137CEA6805}</Project>
+      <Name>Infrastructure.Security.RWeb6Security</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit.Interface\Unit.Interface.csproj">
+      <Project>{AE510B70-FC7C-4E6F-9471-E882A0449BF1}</Project>
+      <Name>Unit.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit\Unit.csproj">
+      <Project>{063B9910-73AB-4C07-B709-AE9702595981}</Project>
+      <Name>Unit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\PressureExplorerModule\PressureExplorer.Interface\PressureExplorer.Interface.csproj">
+      <Project>{BF75907B-CD13-411D-A597-D7BF4FFBA75E}</Project>
+      <Name>PressureExplorer.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Base\UI.Windows.Base.csproj">
+      <Project>{804A8F3D-6889-4DD1-88B8-1093E51F26AD}</Project>
+      <Name>UI.Windows.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Chart\UI.Windows.Chart.csproj">
+      <Project>{5E2D2B20-6E1D-4E40-BDAB-8897B7B74EB0}</Project>
+      <Name>UI.Windows.Chart</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData.Interface\WellData.Interface.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData\WellData.csproj">
+      <Project>{D59F479B-7D4D-4163-8FDE-DDA04B518FC2}</Project>
+      <Name>WellData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WirelineModule\Wireline.Interface\Wireline.Interface.csproj">
+      <Project>{5F332D06-BC13-4C73-A76D-AF4AAA9BDD1E}</Project>
+      <Name>Wireline.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WirelineModule\Wireline\Wireline.csproj">
+      <Project>{16730355-FDC3-46FF-B997-F669894B0289}</Project>
+      <Name>Wireline</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LogDataControlLib\UI.Windows.LogDataControlLib.csproj">
+      <Project>{157E5A54-6E4A-4A38-934A-0C3D2E333492}</Project>
+      <Name>UI.Windows.LogDataControlLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LogDataOnPE.Interface\LogDataOnPE.Interface.csproj">
+      <Project>{C9090C90-19C1-4D92-9084-E717E298457C}</Project>
+      <Name>LogDataOnPE.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LogData\BO.LogData.csproj">
+      <Project>{57637111-F005-46A8-B129-A579587DFC91}</Project>
+      <Name>BO.LogData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TempalateManagement\UI.Windows.Tempalates.csproj">
+      <Project>{CD89188A-0DF0-4820-917B-7C6F7DE5031E}</Project>
+      <Name>UI.Windows.Tempalates</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Views\CurveChart.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CurveChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\CurveList.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CurveList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\LoadFormatView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>LoadFormatView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\SaveFormatView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>SaveFormatView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\gamma.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\templates.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\loadtemplate.png" />
+    <EmbeddedResource Include="Icon\savetemplate.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\MoveLeft.gif" />
+    <EmbeddedResource Include="Icon\MoveRight.gif" />
+    <EmbeddedResource Include="Views\CurveGridView\CurveGridView.resx">
+      <DependentUpon>CurveGridView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\curvelist.png" />
+    <EmbeddedResource Include="Views\CurveMerge\CurveMerge.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CurveMerge.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\CurveSplit\CurveSplit.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CurveSplit.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon\new.gif" />
+    <EmbeddedResource Include="Icon\open.gif" />
+    <EmbeddedResource Include="Icon\save.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

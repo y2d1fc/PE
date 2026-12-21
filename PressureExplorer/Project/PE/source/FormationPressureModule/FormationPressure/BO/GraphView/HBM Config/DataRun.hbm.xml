@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.GraphView.DataRun, RWeb6.FormationPressure" table="WLPView_DataRun" dynamic-update="false">
+    <id name="ID" column="PVDRAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="View" class="RWeb6.BO.FormationPressure.GraphView.View, RWeb6.FormationPressure" column="PVAuto" cascade="none" not-null="false" />
+    <many-to-one name="WirelineRun" class="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" column="DataID" cascade="none" not-null="false" outer-join="true" />
+  </class>
+</hibernate-mapping>

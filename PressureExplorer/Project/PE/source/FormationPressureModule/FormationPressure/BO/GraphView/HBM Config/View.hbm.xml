@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.GraphView.View, RWeb6.FormationPressure" table="WLPView" dynamic-update="false">
+    <id name="ID" column="PVAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+
+    <many-to-one name="WirelineRun" class="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" column="WRAuto" cascade="none" not-null="false" />
+    <many-to-one name="User" class="RWeb.Infrastructure.Security.RWeb6Security.RWeb5User, RWeb6.Infrastructure.Security" column="UserID" cascade="none" not-null="false" />
+
+    <property name="Description" column="Descr" />
+    <property name="Definitive" column="Definitive" />
+    <property name="Created" column="Created" type="DateTime" />
+    <property name="Modified" column="Modified" type="DateTime" />
+    <property name="SeriesGroup" column="SeriesGroup" />
+    <property name="StatusFilter" column="StatusFilter" />
+
+    <!--<bag name="Fonts" cascade="all-delete-orphan" lazy="true">
+		  <key column="PVAuto" />
+		  <one-to-many class="RWeb6.BO.FormationPressure.GraphView.Font, RWeb6.FormationPressure" />
+	  </bag>
+    
+    -->
+    <bag name="DataRuns" cascade="all-delete-orphan" lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.DataRun, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="Plots" cascade="all-delete-orphan" lazy="true" inverse="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.Plot, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="Lines" cascade="all-delete-orphan"  lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.Line, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="Gradients" cascade="all-delete-orphan" lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.Gradient, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="Texts" cascade="all-delete-orphan" lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.Text, RWeb6.FormationPressure" />
+    </bag>
+    
+    <!--//ARS-20120127-->
+    <bag name="ExtendedAttributes" cascade="all-delete-orphan" lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.ViewAttribute, RWeb6.FormationPressure" />
+    </bag>
+
+    <!--<bag name="ViewCurve" cascade="save-update" lazy="true">
+      <key column="PVAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.GraphView.ViewCurve, RWeb6.FormationPressure" />
+    </bag>-->
+  </class>
+</hibernate-mapping>

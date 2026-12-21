@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Wireline.WirelinePressureData, RWeb6.Wireline" table="Wireline_Pressure_Data_Table" dynamic-update="false">
+		<id name="ID" column="WPDAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+
+    <many-to-one name="FormationTop" class="RWeb6.BO.Geology.FormationTop, RWeb6.BO.Geology" column="FTAuto" cascade="none" not-null="false" />
+    <!--<many-to-one name="WirelineRun" class="RWeb6.BO.Wireline.WirelineRun, RWeb6.Wireline" column="WRAuto" cascade="none" not-null="false" />-->
+
+    <property name="PretestNumber" column="Pretest_Number" />
+		<property name="ProgrammedNumber" column="Programmed_Number" />
+		<property name="MiniPretestNumber" column="Mini_pretest_Number" />
+		<component name="PretestMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Pretest_Depth_MD" />
+    </component>
+    <component name="ProgrammedMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" type="Double" column="Programmed_Depth_MD" />		
+		</component>		
+		<component name="PretestTVDSS" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Pretest_Depth_TVDSS" />
+    </component>
+    <component name="ProgrammedTVDSS" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Programmed_depth_TVDSS" />		
+		</component>
+		<property name="SetTime" column="Set_Time" type="DateTime" />
+		<component name="HydrostaticBeforePsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Hydrostatic_before_psia" />
+    </component>
+    <component name="HydrostaticBeforePsig" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Hydrostatic_Before_psig" />		
+		</component>
+		<property name="StartDDTime" column="Start_DD_Time" type="DateTime" />
+		<component name="DrawDownVolume" class="RWeb6.FW.Units.QtyVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Draw_Down_Volume" />		
+		</component>
+		<component name="IfpPsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="IFP_psia" />		
+		</component>
+		<property name="TimeFillUp" column="Time_Fill_up" type="DateTime" />
+		<component name="FfpPsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double"  column="FFP_psia" />
+    </component>
+    <component name="IsipPsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="ISIP_psia" />
+    </component>
+    <property name="StartShutInTime" column="Start_Shut_in_Time" type="DateTime" />
+
+    <component name="FsipPsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="FSIP_psia" />
+    </component>
+
+    <property name="EndShutInTime" column="End_Shut_in_Time" type="DateTime" />
+    <component name="GaugeTemperature" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Gauge_Temperature" />		
+		</component>
+		<component name="HydrostaticAfterPsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Hydrostatic_After_psia" />		
+		</component>
+		<component name="HydrostaticAfterPsig" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Hydrostatic_After_psig" />
+    </component>
+    <component name="Mobility" class="RWeb6.FW.Units.QtyMobility, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Mobility" />		
+		</component>
+		<property name="Comments" column="Comments" type="StringClob" />
+		<property name="SampleTaken" column="Sample_Taken" />
+		<property name="GasPoint" column="Gas_Point" />
+		<property name="GasSeries" column="Gas_Series" />
+		<property name="GasSeriesName" column="Gas_Series_Name" />
+		<property name="OilPoint" column="Oil_Point" />
+		<property name="OilSeries" column="Oil_Series" />
+		<property name="OilSeriesName" column="Oil_Series_Name" />
+		<property name="WaterPoint" column="Water_Point" />
+		<property name="WaterSeries" column="Water_Series" />
+		<property name="WaterSeriesName" column="Water_Series_Name" />
+		<property name="OutlierPoint" column="Outlier_Point" />
+		<property name="OutlierSeries" column="Outlier_Series" />
+		<property name="OutlierSeriesName" column="Outlier_Series_Name" />
+		<property name="StartPumpoutTime" column="Start_Pumpout_Time" type="DateTime" />
+    <property name="EndPumpoutTime" column="End_Pumpout_Time" type="DateTime" />
+		<component name="MinimumPressurePsia" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Minimum_Pressure_psia" />
+    </component>
+    <component name="VolumePumped" class="RWeb6.FW.Units.QtyVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Volume_Pumped" />		
+		</component>
+		<component name="ResistivityInitial" class="RWeb6.FW.Units.QtyResistivity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Resistivity_Initial" />
+    </component>
+    <component name="ResistivityEnd" class="RWeb6.FW.Units.QtyResistivity, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="Resistivity_End" />		
+		</component>
+		<property name="VariableThrottle" column="Variable_Throttle" />
+		<property name="ThrottleSetting" column="Throttle_setting" />
+		<property name="OpenToChamberTime" column="Open_To_Chamber_Time" type="DateTime" />
+		<property name="SealChamberTime" column="Seal_Chamber_Time" type="DateTime" />
+		<component name="OilGradient" class="RWeb6.FW.Units.QtyPressureGradient, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="oil_gradient" />		
+		</component>
+		<property name="OilGradientSeries" column="oil_gradient_series" />
+		<component name="GasGradient" class="RWeb6.FW.Units.QtyPressureGradient, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="gas_gradient" />		
+		</component>
+		<property name="GasGradientSeries" column="gas_gradient_series" />
+		<component name="WaterGradient" class="RWeb6.FW.Units.QtyPressureGradient, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="water_gradient" />
+    </component>
+    <property name="WaterGradientSeries" column="water_gradient_series" />
+    <component name="HydroGradient" class="RWeb6.FW.Units.QtyPressureGradient, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="hydro_gradient" />		
+		</component>
+		<property name="PretestResult" column="Pretest_Result" />
+		<property name="OfaColour" column="OFA_Colour" />
+		<property name="OfaFluidType" column="OFA_Fluid_Type" />
+
+    <property name="RunType" column="RunType" type="String" />
+  
+
+    
+	</class>
+</hibernate-mapping>

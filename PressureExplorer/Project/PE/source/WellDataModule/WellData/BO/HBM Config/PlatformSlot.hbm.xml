@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.WellData.PlatformSlot, RWeb6.WellData" table="Platform_Slots" dynamic-update="false">
+		<id name="ID" column="Slot_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<many-to-one name="Platform" class="RWeb6.BO.WellData.Platform, RWeb6.WellData" column="Platform_ID" cascade="none" not-null="false" />
+		<property name="SlotName" column="Slot_Name" />
+		<property name="SlotNumber" column="Slot_Number" />
+		<property name="IsPrimarySlot" column="Primary_Slot" />
+		<property name="OffsetX" column="Offset_X" />
+		<property name="OffsetY" column="Offset_Y" />
+		<property name="SlotType" column="Slot_Type" />
+		<component name="GeoLocation" class="RWeb6.BO.Geography.GeoLocation, RWeb6.BO.Geography">	    
+			<component name="Latitude" class="RWeb6.BO.Geography.Latitude, RWeb6.BO.Geography">
+				<property name="Degree" column="Lat_Deg" />
+				<property name="Minute" column="Lat_Min" />
+				<property name="Second" column="Lat_Sec" /> 
+			</component>
+			<component name="Longitude" class="RWeb6.BO.Geography.Longitude, RWeb6.BO.Geography">
+				<property name="Degree" column="Long_Deg" />
+				<property name="Minute" column="Long_Min" />
+				<property name="Second" column="Long_Sec" />    
+			</component>
+			<many-to-one name="GeodeticDatum" class="RWeb6.BO.Geography.GeodeticDatum, RWeb6.BO.Geography" column="Ref_Geoid_ID" cascade="none" not-null="false" />
+			<many-to-one name="GeodeticEllipsoid" class="RWeb6.BO.Geography.GeodeticEllipsoid, RWeb6.BO.Geography" column="Ref_Speroid_ID" cascade="none" not-null="false" />
+		</component>	
+		<property name="CentralMeridian" column="Central_Meridian" />
+		<property name="Northing" column="Northing" />
+		<property name="Easting" column="Easting" />
+		<property name="UtmZone" column="UTM_Zone" />		
+	</class>
+</hibernate-mapping>

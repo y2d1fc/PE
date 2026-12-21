@@ -1,0 +1,31 @@
+Security Actions:
+=================
+AdminMenu = 1
+Lookups = 2
+REXAccess = 4
+REXTemplateSave = 8
+PressureTemplateSave = 16
+FWR = 32
+FWRTemplateSave = 64
+LessonsReport = 128
+WirelineMetrics = 256
+AddNewWell = 512
+DeleteWell = 1024
+
+Modules:
+========
+EditWell = 1    'with BitData
+Cuttings = 2
+WirelineLogging = 4 'RSWC, PSWC, and Logging
+Coring = 8
+MorningReport = 16
+Pressures = 32
+LWD = 64
+Lessons = 128
+Surveys = 256
+Discuss = 512
+REX = 1024
+Document = 2048
+Lookup = 4096
+Security = 8192
+XMLExportImport = 16384

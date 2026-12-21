@@ -1,0 +1,14 @@
+Steema Software SL
+
+- http://www.steema.com
+
+Contact information:
+
+- Email: general: info@steema.com (non-tech support)
+
+TeeChart for .NET v2 support:
+
+- Web: http://support.steema.com
+- Support forum: http://www.teechart.net/support/modules.php?name=Forums
+  (forums are read-only for non-customers)
+- For newsgroup access see: http://www.steema.com/support/support.html

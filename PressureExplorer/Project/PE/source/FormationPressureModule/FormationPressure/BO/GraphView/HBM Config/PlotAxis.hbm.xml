@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.FormationPressure.GraphView.PlotAxis, RWeb6.FormationPressure" table="WLPView_PlotAxis">
+		<id name="ID" column="PVAxAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<!--
+		<many-to-one name="Plot" class="RWeb6.BO.FormationPressure.GraphView.Plot, RWeb6.FormationPressure" column="PVPAuto" cascade="none" />
+		-->
+		<property column="AxisColor" type="Int32" name="AxisColor" />
+		<property column="AxisLineStyle" type="Byte" name="AxisLineStyle" />
+		<property column="AxisTickMark" type="Byte" name="AxisTickMark" />
+		<property column="Decimals" type="Byte" name="Decimals" />
+		<property column="LogScale" type="Boolean" name="LogScale" />
+		<property column="MinorAxisColor" type="Int32" name="MinorAxisColor" />
+		<property column="MinorAxisLineStyle" type="Byte" name="MinorAxisLineStyle" />
+		<property column="MinorAxisTickMark" type="Byte" name="MinorAxisTickMark" />
+		<property column="ReverseAxis" type="Boolean" name="ReverseAxis" />
+		<property column="ShowGridlines" type="Boolean" name="ShowGridlines" />
+		<property column="ShowMinorGridlines" type="Boolean" name="ShowMinorGridlines" />
+		<property column="ShowScale" type="Boolean" name="ShowScale" />
+		<many-to-one name="AxisFont" class="RWeb6.BO.FormationPressure.GraphView.Font, RWeb6.FormationPressure" column="FontID" cascade="all" not-null="false" />		
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.FW.Administration.Logo, RWeb6.FW.Administration" table="Logos" dynamic-update="false">
+    <id name="ID" column="LogoID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <property name="Type" column="Logotype" type="Char" length="10" />
+    <property name="Path" column="LogoPath" type="String" length="200" />
+    <property name="Image" column="LogoObject" type="Byte[]" />
+    <property name="Comments" column="LogoObjectComments" />
+    <property name="Width" column="LogoWidth" />
+    <property name="Height" column="LogoHeight" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" table="tblSideTrack" dynamic-update="false">
+    <id name="ID" column="HoleID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="Well" class="RWeb6.BO.WellData.Well, RWeb6.WellData" column="WellID" cascade="save-update" />
+    <many-to-one name="ParentHole" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="ParentHoleID" cascade="none" />
+    <property name="IsSideTrack" column="SideTrack" />
+    <component name="KickOffMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="ko_depth" />		
+    </component>
+    <component name="KickOffTVD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="ko_tvd" />		
+    </component>        
+    <property name="KickOffDate" column="ko_date" type="DateTime" />
+      <component name="DrillerMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="td_drillermd" />		
+    </component>
+    <component name="LoggerMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="td_loggermd" />		
+    </component>
+    <component name="DrillerTVD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="td_drillertvdrt" />
+    </component>    
+    <component name="AuditRecord" class="RWeb6.FW.Persistence.AuditRecord, RWeb6.FW.Persistence">
+      <property name="Creator" column="Maint_User" />
+      <property name="CreatedDate" column="datecreated" />
+      <!-- <property name="Modifier" column="Maint_User" update="false" /> -->
+      <property name="ModifiedDate" column="lastupdated" />
+    </component>
+    <property name="MaintenanceSource" column="Maint_Source" />
+    <component name="PlannedTD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="Planned_TD_MDRT" />		
+    </component>
+    <component name="PlannedTVDSS" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="Planned_TD_TVDSS" />		
+    </component>
+    <component name="PostDrillTD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="PostDrill_TD_MDRT" />		
+    </component>    
+    <component name="PostDrillTVDSS" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="PostDrill_TD_TVDSS" />		
+    </component>    
+    <component name="Latitude" class="RWeb6.BO.Geography.Latitude, RWeb6.BO.Geography">
+      <property name="Degree" column="Lat_Deg" />
+      <property name="Minute" column="Lat_Min" />
+      <property name="Second" column="Lat_Sec" />
+    </component>
+    <component name="Longitude" class="RWeb6.BO.Geography.Longitude, RWeb6.BO.Geography">
+      <property name="Degree" column="Long_Deg" />
+      <property name="Minute" column="Long_Min" />
+      <property name="Second" column="Long_Sec" />
+    </component>
+    <property name="DateTDReached" column="DateTDReached" type="DateTime" />
+    <property name="PrimaryObjective" column="Primary_Objective" />
+    <property name="SecondaryObjective" column="Secondary_Objective" />
+    <property name="SeismicReference" column="Seismic_Ref" />
+    <property name="PlayType" column="PlayType" />
+    <property name="Easting" column="Easting" />
+    <property name="Northing" column="Northing" />
+    <component name="PlugbackTDMD" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="Plugback_TD_MD" />		
+    </component>
+    <many-to-one name="Purpose" class="RWeb6.BO.WellData.WellClassification, RWeb6.WellData" column="HoleTypeID" cascade="none" />
+    <property name="Uwi" column="UWI" />
+    <property name="WellType" column="WellType" />
+    <bag name="SideTracks" lazy="true" order-by="SideTrack asc" inverse="true">
+        <key column="ParentHoleID" />
+      <one-to-many class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" />
+    </bag>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="CStest">
+</Property><Property Name="Solution File" Value="C:\CrypKey.6134\CrypKey SDK dotNET\CStest\CStest.sln">
+</Property><Property Name="Date" Value="Wednesday, September 05, 2007">
+</Property><Property Name="Time" Value="9:50 AM">
+</Property></Properties><Event ErrorLevel="0" Project="" Source="CStest.sln" Description="File successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\CStest.sln">
+</Event><Event ErrorLevel="0" Project="CStest" Source="CStest.csproj" Description="Project file successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\CStest.csproj">
+</Event><Event ErrorLevel="0" Project="CStest" Source="CStest.csproj.user" Description="Project user file successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\CStest.csproj.user">
+</Event><Event ErrorLevel="0" Project="CStest" Source="AssemblyInfo.cs" Description="File successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\AssemblyInfo.cs">
+</Event><Event ErrorLevel="0" Project="CStest" Source="Form1.cs" Description="File successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\Form1.cs">
+</Event><Event ErrorLevel="0" Project="CStest" Source="App.ico" Description="File successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\App.ico">
+</Event><Event ErrorLevel="0" Project="CStest" Source="Form1.resx" Description="File successfully backed up as C:\CrypKey.6134\CrypKey SDK dotNET\CStest\Backup\Form1.resx">
+</Event><Event ErrorLevel="0" Project="CStest" Source="CStest.csproj" Description="Project converted successfully">
+</Event><Event ErrorLevel="3" Project="CStest" Source="CStest.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="CStest.sln" Description="Solution converted successfully">
+</Event><Event ErrorLevel="3" Project="" Source="CStest.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="CStest" Source="CStest.csproj" Description="Scan complete: Upgrade not required for project files.">
+</Event></UpgradeLog>

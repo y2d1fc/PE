@@ -1,0 +1,1 @@
+ALTER TABLE Wireline_Pressure_Data_Table ADD Zones nvarchar(50) NULL

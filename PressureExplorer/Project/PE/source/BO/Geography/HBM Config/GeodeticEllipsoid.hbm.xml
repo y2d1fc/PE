@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Geography.GeodeticEllipsoid, RWeb6.BO.Geography" table="LU_Geodetic_Ellipsoid" dynamic-update="false">
+		<id name="ID" column="Ellipsoid_ID" type="Int32" unsaved-value="none">
+			<generator class="assigned"/>
+		</id>
+		<property name="MajorSemiAxis" column="MajorSemi_Axis" />
+		<property name="MinorSemiAxis" column="MinorSemi_Axis" />
+		<property name="Ellipsoid" column="Ellipsoid" />	
+		<bag name="GeodeticDatums" cascade="none" order-by="Geodetic_Datum asc" lazy="false" inverse="true">
+			<key column="Ellipsoid_ID" />			
+			<one-to-many class="RWeb6.BO.Geography.GeodeticDatum, RWeb6.BO.Geography" />			
+		</bag>		
+	</class>
+</hibernate-mapping>

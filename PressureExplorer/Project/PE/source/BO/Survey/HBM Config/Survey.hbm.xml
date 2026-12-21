@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0" namespace="RWeb6.BO.Survey" assembly="RWeb6.BO.Survey">
+	<class name="Survey" table="Dir_Survey_Hdr">
+		<id name="ID" column="Dir_Survey_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+
+
+		<many-to-one name="Well" class="RWeb6.BO.WellData.Well, RWeb6.WellData" column="Well_ID" not-null="true"  />
+		<many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="Hole_ID" not-null="true" />
+			  
+		<property name="SurveyName" column="Survey_Name"/>
+		<property name="IsDefinitive" column="Definitive_Survey" type="Boolean"/>
+		<property name="NorthReference" column="North_Ref_ID"/>
+		<property name="SurveyDate" column="Survey_Date" type="DateTime"/>
+		<property name="DlsMethod" column="DLS_Method"/>
+		
+		<many-to-one name="ServiceCompany" class="RWeb6.BO.Contractors.Contractor, RWeb6.Contractors" column="Service_Company_ID" cascade="none" not-null="false" />
+		
+		<property name="IsSingleShot" column="Single_Shot" type="Boolean"/>
+		
+		<component name="TopDepthMDRT" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Top_Depth_MD" />
+    </component>
+    <component name="BaseDepthMDRT" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+      <property name="DepthRKB" type="Double" column="Base_Depth_MD" />
+		</component>
+		<component name="TopDepthTVDRT" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Top_Depth_TVDRT" />
+		</component>
+		<component name="BaseDepthTVDRT" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Base_Depth_TVDRT" />
+		</component>
+		<component name="ClDogLeg" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="CL_For_DogLeg" />
+		</component>
+		<property name="SurveyCalculationMethod" column="Survey_Calculation_Method"/>
+		
+		<many-to-one name="SurveyType" class="RWeb6.BO.Survey.SurveyType, RWeb6.BO.Survey" column="Survey_Type_ID" cascade="none"  not-null="false" />
+		
+		<component name="MagneticDeclination" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Magnetic_Decl" />
+		</component>
+		<component name="VerticalSectionAzimuth" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Vert_Sect_Plane" />
+		</component>
+		<component name="TiePointMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Tie_Point_MD" />
+		</component>
+		<component name="TiePointTVD" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Tie_Point_TVD" />
+		</component>
+		<component name="TiePointXOffset" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Tie_Point_X_Offset" />
+		</component>
+		<component name="TiePointYOffset" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Tie_Point_Y_Offset" />
+		</component>
+		<component name="TiePointInclination" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Tie_Point_Incl" />
+		</component>
+		<component name="TiePointAzimuth" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Tie_Point_Azim" />
+		</component>
+		<property name="JobNo" column="Job_No"/>
+		<property name="Remarks" column="Remarks"/>
+
+		<bag name="SurveyDataList" inverse="true" lazy="true" cascade="all-delete-orphan">
+			<key column="Dir_Survey_ID" />
+			<one-to-many class="SurveyData" />
+		</bag>
+
+	</class>
+</hibernate-mapping>

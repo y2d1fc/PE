@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Diary.WellDiary, RWeb6.Diary" table="Well_Diary_Table" dynamic-update="false">
+		<id name="ID" column="WDAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<many-to-one name="Well" class="RWeb6.BO.WellData.Well, RWeb6.WellData" column="WellID" cascade="none" not-null="false" />
+		<property name="EventDate" column="Dates" type="DateTime" />
+		<property name="EventTime" column="Event_Time" type="DateTime" />
+		<property name="EventDescription" column="Event_Description" />
+	</class>
+</hibernate-mapping>

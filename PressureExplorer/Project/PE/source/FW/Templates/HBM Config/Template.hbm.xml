@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.FW.Templates.Template, RWeb6.FW.Templates" table="QUERY_TEMPLATES" >
+    <id name="ID" column="QRY_TEMPLATEID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    
+    <many-to-one name="TemplateFolder" class="RWeb6.FW.Templates.TemplateFolder, RWeb6.FW.Templates" column="QRY_GROUPID" />
+    <property name="Name" column="CUSTOM_NAME"  type="String"/>
+    <property name="BaseType" column="BASE_TYPE"  type="String"/>
+    <property name="ExportFormat" column="EXPORT_FORMAT"  type="String"/>
+    <property name="Description" column="DESCRIPTION"  type="String"/>
+    <property name="IsInternalUse" column="INTERNAL"  type="Boolean"/>
+    <property name="IsPrivateTemplate" column="PRIVATE"  type="Boolean"/>
+    
+    <property name="TemplateFile" column="XML_FILE"  type="String"/>
+    <property name="RecordeType" column="RECORD_TYPE"  type="String"/>
+    <property name="CreatedByUser" column="CREATED_BY"  type="Guid"/>
+    <property name="CreatedDate" column="CREATE_DATE"  type="Date"/>
+    <property name="ModifiedByUser" column="MODIFIED_BY"  type="Guid"/>
+    <property name="ModifiedDate" column="MODIFIED_DATE"  type="Date"/>
+
+  </class>
+</hibernate-mapping>

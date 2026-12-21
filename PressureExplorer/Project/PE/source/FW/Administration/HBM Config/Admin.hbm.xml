@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.FW.Administration.Admin, RWeb6.FW.Administration" table="tblAdmin" dynamic-update="false">
+    <id name="ID" column="SiteID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <property name="SiteName" column="Site_Name" type="String" length="50" />
+    <property name="SiteDescription" column="Site_Description" type="String" length="50" />
+    <property name="DBVersionMajor" column="DBVer_Major" />
+    <property name="DBVersionMinor" column="DBVer_Minor" />
+    <property name="DBVersionBuild" column="DBVer_Build" />
+    <property name="FormationThicknessTVT" column="FormationThicknessTVT" />
+    <property name="ReportPeriod" column="ReportPeriod" />
+    <property name="RexVer" column="RexVer" />
+  </class>
+</hibernate-mapping>

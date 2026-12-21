@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0"
+                   assembly="RWeb6.FormationPressure"
+                   namespace="RWeb6.BO.FormationPressure">-->
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+
+  <class name="RWeb6.BO.Wireline.RunViewFull, RWeb6.Wireline" table="VW_Run_Full" mutable="false" dynamic-update="false">
+	<!--<class name="RunViewFull" table="VW_Run_Full" mutable="false" dynamic-update="false">-->
+
+		<!-- ============================================================
+         PRIMARY KEY (VIEW)
+         ============================================================ -->
+    <id name="ID" column="WRAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+
+    <!--<many-to-one name="Curve" class="RWeb6.BO.LogData.Curve, RWeb6.BO.LogData" column="HoleId" cascade="none" not-null="false" />-->
+    <many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="HoleId" cascade="none" />
+		<!-- ============================================================
+         COMMON
+         ============================================================ -->
+		<property name="RunType" column="RunType" type="String" />
+    <property name="RunNumber" column="Run_Number" type="String" />
+    
+		<!-- ============================================================
+         WIRELINE RUN FIELDS
+         ============================================================ -->
+		<!--<property name="WHAuto" column="WHAuto" type="Guid" />-->
+		<property name="Log_From_Depth" column="Log_From_Depth" type="Double" />
+		<property name="Log_To_Depth" column="Log_To_Depth" type="Double" />
+		<property name="Repeat_From_Depth" column="Repeat_From_Depth" type="Double" />
+		<property name="Repeat_To_Depth" column="Repeat_to_Depth" type="Double" />
+		<property name="WL_Comments" column="WL_Comments" type="StringClob" />
+		<property name="Run_Date" column="Run_Date" type="DateTime" />
+		<property name="Tool_String" column="Tool_String" type="String" />
+		<property name="Date_Time_On_Bottom" column="Date_Time_On_Bottom" type="DateTime" />
+		<property name="Max_BHT" column="Max_BHT" type="Double" />
+		<property name="MaxBHTDepth" column="MaxBHTDepth" type="Double" />
+		<property name="UseForHorner" column="Useforhorner" type="Boolean" />
+		<property name="WMAuto" column="WMAuto" type="Guid" />
+		<property name="Seq" column="Seq" type="Int16" />
+		<property name="WirelineRunClassId" column="WirelineRunClassId" type="Guid" />
+		<property name="WirelineRunSubClassId" column="WirelineRunSubClassId" type="Guid" />
+
+		<!-- ============================================================
+         LWD HEADER FIELDS
+         ============================================================ -->
+		<property name="LWDHeader_ID" column="LWDHeader_ID" type="Guid" />
+		<property name="Well_ID" column="Well_ID" type="Guid" />
+		<property name="Hole_ID" column="Hole_ID" type="Guid" />
+		<property name="MudData_ID" column="MudData_ID" type="Guid" />
+		<property name="ServiceDate" column="ServiceDate" type="DateTime" />
+		<property name="ServiceCo_ID" column="ServiceCo_ID" type="Guid" />
+		<property name="SCRunNo" column="SCRunNo" type="String" />
+		<property name="ToolString_Desc" column="ToolString_Desc" type="String" />
+		<property name="BitRun_ID" column="BitRun_ID" type="Guid" />
+		<property name="MaxCircBHT" column="MaxCircBHT" type="Double" />
+		<property name="LWDCsgShoe" column="LWDCsgShoe" type="Double" />
+		<property name="LWDpipTag" column="LWDpipTag" type="Double" />
+		<property name="Engineers" column="Engineers" type="String" />
+		<property name="LWD_Comments" column="LWD_Comments" type="StringClob" />
+		<property name="CreatedBy" column="CreatedBy" type="Guid" />
+		<property name="DateCreated" column="DateCreated" type="DateTime" />
+		<property name="EditedBy" column="EditedBy" type="Guid" />
+		<property name="DateEdited" column="DateEdited" type="DateTime" />
+		<property name="Witnesses" column="Witnesses" type="String" />
+
+	</class>
+</hibernate-mapping>

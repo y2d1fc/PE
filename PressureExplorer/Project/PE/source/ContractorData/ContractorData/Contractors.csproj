@@ -1,0 +1,224 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D6F197EC-F083-47A0-A5AB-E5DC50BA18A0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb6.Contractors</RootNamespace>
+    <AssemblyName>RWeb6.Contractors</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(SolutionDir)bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.Misc.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDock.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinListView.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinTabbedMdi.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinTabControl.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinToolbars.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BO\Contractor.cs" />
+    <Compile Include="BO\ContractorData.cs" />
+    <Compile Include="BO\ContractorsFacade.cs" />
+    <Compile Include="BO\ContractorType.cs" />
+    <Compile Include="BO\ContractorTypeLink.cs" />
+    <Compile Include="Module.cs" />
+    <Compile Include="ModuleController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Constants\CommandNames.cs" />
+    <Compile Include="Constants\EventTopicNames.cs" />
+    <Compile Include="Constants\UIExtensionSiteNames.cs" />
+    <Compile Include="Constants\WorkspaceNames.cs" />
+    <Compile Include="Views\ContractorDataView\ContractorDataView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorDataView\ContractorDataView.Designer.cs">
+      <DependentUpon>ContractorDataView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorDataView\ContractorDataView.GeneratedCode.cs">
+      <DependentUpon>ContractorDataView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorDataView\ContractorDataViewPresenter.cs" />
+    <Compile Include="Views\ContractorDataView\ContractorDataViewPresenter.GeneratedCode.cs">
+      <DependentUpon>ContractorDataViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorDataView\IContractorDataView.cs" />
+    <Compile Include="Views\ContractorTypeView\ContractorTypeView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorTypeView\ContractorTypeView.Designer.cs">
+      <DependentUpon>ContractorTypeView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorTypeView\ContractorTypeView.GeneratedCode.cs">
+      <DependentUpon>ContractorTypeView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorTypeView\ContractorTypeViewPresenter.cs" />
+    <Compile Include="Views\ContractorTypeView\ContractorTypeViewPresenter.GeneratedCode.cs">
+      <DependentUpon>ContractorTypeViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorTypeView\IContractorTypeView.cs" />
+    <Compile Include="Views\ContractorView\ContractorView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorView\ContractorView.Designer.cs">
+      <DependentUpon>ContractorView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorView\ContractorView.GeneratedCode.cs">
+      <DependentUpon>ContractorView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ContractorView\ContractorViewPresenter.cs" />
+    <Compile Include="Views\ContractorView\ContractorViewPresenter.GeneratedCode.cs">
+      <DependentUpon>ContractorViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContractorView\IContractorView.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\BO\Geography\BO.Geography.csproj">
+      <Project>{E6B8B87A-6A38-4423-9F72-1F7C14683060}</Project>
+      <Name>BO.Geography</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Administration\FW.Administration.csproj">
+      <Project>{6732E7CF-AA4F-433B-B744-5A74A0AB05D6}</Project>
+      <Name>FW.Administration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\FW.AttributeHandler\FW.AttributeHandler.csproj">
+      <Project>{8F19648D-14DF-4957-B0F1-576275A57E32}</Project>
+      <Name>FW.AttributeHandler</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence.Interface\FW.Persistence.Interface.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Units\FW.Units.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{EBE5D200-3F18-4CA9-8D55-2054460E2A72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Layout\Infrastructure.Layout.csproj">
+      <Project>{37A49FE0-0CAA-4646-AD1D-E710D3735E04}</Project>
+      <Name>Infrastructure.Layout</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Library\Infrastructure.Library.csproj">
+      <Project>{625380F7-F3AC-45BF-B680-DBC607784AC2}</Project>
+      <Name>Infrastructure.Library</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Module\Infrastructure.Module.csproj">
+      <Project>{4A54387C-1F3F-4D1A-B1A7-AF123376D28E}</Project>
+      <Name>Infrastructure.Module</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.SharedUI\Infrastructure.SharedUI.Interface\Infrastructure.SharedUI.Interface.csproj">
+      <Project>{7ECBC23D-A870-490C-B11E-2FB511CCDD67}</Project>
+      <Name>Infrastructure.SharedUI.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.SharedUI\Infrastructure.SharedUI\Infrastructure.SharedUI.csproj">
+      <Project>{67E9CE58-A696-40AA-AC16-F8297663F93C}</Project>
+      <Name>Infrastructure.SharedUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Controls\UI.Windows.Controls.csproj">
+      <Project>{3B7E7755-B119-4CBD-9C5E-DAFF1CAA2CA6}</Project>
+      <Name>UI.Windows.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData.Interface\WellData.Interface.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ContractorData.Interface\Contractors.Interface.csproj">
+      <Project>{9D645301-07D0-4E4F-AF98-CEFA5BAFA431}</Project>
+      <Name>Contractors.Interface</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BO\HBM Config\Contractor.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\ContractorType.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\ContractorTypeLink.hbm.xml" />
+    <EmbeddedResource Include="Views\ContractorTypeView\ContractorTypeView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ContractorTypeView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ContractorView\ContractorView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ContractorView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BO\HBM Config\ContractorData.hbm.xml" />
+    <EmbeddedResource Include="Views\ContractorDataView\ContractorDataView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ContractorDataView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+</Project>

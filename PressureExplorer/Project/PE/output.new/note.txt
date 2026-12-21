@@ -1,0 +1,4 @@
+folder output.new adalah output seluruh project yang digabung
+ke dalam satu folder dan dipakai sebagai reference dari semua project.
+
+normalnya, seluruh project reference ke project yang lainnya.

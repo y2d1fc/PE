@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.Geography.Country, RWeb6.BO.Geography" table="LU_Country" dynamic-update="false">
+    <id name="ID" column="Country_ID" type="String" unsaved-value="none">
+      <generator class="assigned"/>
+    </id>
+    <property name="CountryName" column="Country" type="String" length="50" />    
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.WellData.Well, RWeb6.WellData" table="Well_Table" dynamic-update="false">
+    <id name="ID" column="Seq" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>    
+    <many-to-one name="DataSource" class="RWeb6.FW.Administration.DataSource, RWeb6.FW.Administration" column="DataSourceID" cascade="none" />
+    <many-to-one name="Status" class="RWeb6.BO.WellData.WellClassification, RWeb6.WellData" column="StatusID" cascade="none" />    
+    <property name="WellName" column="Well" />
+    <property name="CostCode" column="Cost_Code" />
+    <property name="ContractOperator" column="Contract_Operator" />
+    <property name="Field" column="Field" />
+    <property name="Permit" column="Permit" />
+    <property name="LicenceNumber" column="Licence_Number" />
+    <property name="State" column="State" />
+    <property name="Easting" column="Easting" />
+    <property name="Northing" column="Northing" />
+    <property name="UtmZone" column="UTM_Zone" />
+    <property name="SeismicReference" column="Seismic_Reference" />
+    <property name="PrimaryObjective" column="Primary_Objective" />
+    <property name="SecondaryObjective" column="Secondary_Objective" />
+    <property name="PlayType" column="Play_Type" />               
+    <component name="PlannedTD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		<property name="DepthRKB" type="Double" column="Planned_TD" />		
+    </component>           
+    <component name="PlannedTVDSS" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Planned_TVDSS" />		
+    </component>
+    <component name="PostDrillTD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		<property name="DepthRKB" type="Double" column="Post_Drill_TD" />		
+    </component>    
+    <component name="PostDrillTVDSS" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Post_Drill_TVDSS" />		
+    </component>
+    <component name="PermanentDatum" class="RWeb6.FW.Units.Datum, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Permanent_Datum" />		
+    </component>
+    <component name="RigKBAboveDatum" class="RWeb6.FW.Units.QtyHeight, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Rig_KB_above_Datum" />		
+    </component>
+    <component name="RigRTAboveDatum" class="RWeb6.FW.Units.QtyHeight, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Rig_RT_above_Datum" />		
+    </component>
+    <component name="GlElevation" class="RWeb6.FW.Units.QtyHeight, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="GL_Elevation" />		
+    </component>
+    <component name="WaterDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		<property name="DepthRKB" type="Double" column="Water_Depth" />		
+    </component>       
+    <property name="DateOnLocation" column="Date_on_Location" type="DateTime" />
+    <property name="SpudDate" column="Spud_Date" type="DateTime" />
+    <property name="DateTDReached" column="Date_TD_Reached" type="DateTime" /> 
+    <property name="PaOrComplete" column="PA_or_Complete" />
+    <property name="DateFinished" column="Date_Finished" type="DateTime" />
+    <property name="DateOffContract" column="DateOffContract" type="DateTime" />     
+    <property name="RigName" column="Rig_Name" />
+    <property name="RigType" column="Rig_Type" /> 
+    <component name="PlugbackTDMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+		<property name="SIValue" type="Double" column="Plugback_TD_MD" />		
+    </component>   
+    <!--<property name="GeologicalSummary" column="Geological_Summary" type="StringClob" />
+    <property name="DrillingSummary" column="Drilling_Summary" type="StringClob" />-->
+    <property name="ArchiveFlag" column="ArchiveFlag" />
+    <property name="QcFlag" column="QC_Flag" /> 
+    <property name="DateOnContract" column="DateOnContract" type="DateTime" /> 
+    <many-to-one name="Purpose" class="RWeb6.BO.WellData.WellClassification, RWeb6.WellData" column="PurposeID" cascade="none" />
+	<component name="GeoLocation" class="RWeb6.BO.Geography.GeoLocation, RWeb6.BO.Geography">	    
+		<component name="Latitude" class="RWeb6.BO.Geography.Latitude, RWeb6.BO.Geography">
+			<property name="Degree" column="Lat_Deg" />
+			<property name="Minute" column="Lat_Min" />
+			<property name="Second" column="Lat_Sec" /> 
+		</component>
+		<component name="Longitude" class="RWeb6.BO.Geography.Longitude, RWeb6.BO.Geography">
+			<property name="Degree" column="Long_Deg" />
+			<property name="Minute" column="Long_Min" />
+			<property name="Second" column="Long_Sec" />    
+		</component>
+		<many-to-one name="GeodeticDatum" class="RWeb6.BO.Geography.GeodeticDatum, RWeb6.BO.Geography" column="Datum_ID" cascade="none" not-null="false" />       
+		<many-to-one name="GeodeticEllipsoid" class="RWeb6.BO.Geography.GeodeticEllipsoid, RWeb6.BO.Geography" column="Ellipsoid_ID" cascade="none" not-null="false" />
+	</component>	
+    <many-to-one name="ContractorTypeLink" class="RWeb6.BO.Contractors.ContractorTypeLink, RWeb6.Contractors" column="ContractorTypeLinkID" cascade="none" not-null="false" />
+    <many-to-one name="WellElevation" class="RWeb6.BO.WellData.WellElevation, RWeb6.WellData" column="WEAuto" />
+    <many-to-one name="Country" class="RWeb6.BO.Geography.Country, RWeb6.BO.Geography" column="Country_ID" cascade="none" not-null="false" />    
+    <property name="Uwi" column="UWI" />
+    <property name="Api" column="API" />
+    <property name="County" column="County" />
+    <property name="Province" column="Province" />
+    <property name="Location" column="Location" />
+    <property name="OffShore" column="OffShore" />
+    <property name="AfeAmount" column="AFE_Amount" />
+    <many-to-one name="Project" class="RWeb6.BO.WellData.Project, RWeb6.WellData" column="Project_ID" cascade="none" not-null="false" />
+    <many-to-one name="PlatformSlot" class="RWeb6.BO.WellData.PlatformSlot, RWeb6.WellData" column="Slot_ID" cascade="none" not-null="false" />
+      <bag name="SideTracks" cascade="all-delete-orphan" order-by="SideTrack asc" lazy="true" inverse="true">
+        <key column="WellID" />			
+		  <one-to-many class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" />			
+	  </bag>
+  </class>
+</hibernate-mapping>
+
+<!--WellType-->

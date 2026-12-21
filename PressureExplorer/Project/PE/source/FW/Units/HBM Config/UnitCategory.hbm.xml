@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.FW.Units.UnitCategory, RWeb6.FW.Units" table="LU_Unit_Categories" dynamic-update="false">
+    <id name="ID" column="Unit_Cat_Id" unsaved-value="0" >
+		<generator class="assigned"/>
+    </id>
+    <property column="Unit_Cat_Name" name="UnitCategoryName"/>
+    <bag name="Units" cascade="save-update" >
+      <key column="Unit_Cat_Id"/>
+      <one-to-many class="RWeb6.FW.Units.Unit, RWeb6.FW.Units"/>
+    </bag>
+  </class>
+</hibernate-mapping>

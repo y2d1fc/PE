@@ -1,0 +1,126 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8AFE4212-6463-40FB-9DFC-D5C59F563A8C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb6.UI.Windows.Database</RootNamespace>
+    <AssemblyName>RWeb6.UI.Windows.Database</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\output\UI\Windows\Database\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\..\output\UI\Windows\Database\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessSelector.cs" />
+    <Compile Include="AssemblyVersionInfo.cs" />
+    <Compile Include="ConnectionTypeSelector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConnectionTypeSelector.Designer.cs">
+      <DependentUpon>ConnectionTypeSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DBConnectionFacade.cs" />
+    <Compile Include="SQLSelector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Synchronize.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Synchronize.Designer.cs">
+      <DependentUpon>Synchronize.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ConnectionTypeSelector.resx">
+      <DependentUpon>ConnectionTypeSelector.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SQLSelector.resx">
+      <DependentUpon>SQLSelector.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Synchronize.resx">
+      <DependentUpon>Synchronize.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\FW\Help\FW.Help.csproj">
+      <Project>{2C8BBBBA-3AAD-4A5D-B799-51A33172DAF6}</Project>
+      <Name>FW.Help %28RWebFramework\FW.Help%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\SQLServer\FW.SQLServer.csproj">
+      <Project>{6FAD92C4-6815-420B-A4F7-67361ABAAE77}</Project>
+      <Name>FW.SQLServer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{EBE5D200-3F18-4CA9-8D55-2054460E2A72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.Security\Infrastructure.Security.Authentication.Interface\Infrastructure.Security.Authentication.Interface.csproj">
+      <Project>{6EEC1EFF-DB62-4939-B6BD-B9B8D68266F6}</Project>
+      <Name>Infrastructure.Security.Authentication.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.Security\Infrastructure.Security\Infrastructure.Security.RWeb6Security.csproj">
+      <Project>{2594643B-1720-44EA-B0A0-16137CEA6805}</Project>
+      <Name>Infrastructure.Security.RWeb6Security</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Base\UI.Windows.Base.csproj">
+      <Project>{804A8F3D-6889-4DD1-88B8-1093E51F26AD}</Project>
+      <Name>UI.Windows.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,737 @@
+=======================================
+ TeeChart.NET version 2 EVALUATION
+
+ Copyright (c) 2002-2007
+ by Steema Software SL
+ All Rights Reserved.
+
+ http://www.teechart.net
+ http://support.steema.com
+ http://www.steema.com 
+ email: general: info@steema.com
+ support forum: http://www.teechart.net/support/index.php
+
+=======================================
+Release Notes January 3rd 2007
+TeeChart.NET version 2 EVALUATION
+Build 2.0.2546.16100
+Compiled in .NET Framework 1.1
+Build 2.0.2546.16101
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================  
+	
+Bugfixes/changes
+--------------------------
+1) Using inverted legend with checkboxes
+   doesn't work fine under some circumstances.
+   Fixed.
+2) Series, Tools and Custom Axes lost when
+   importing *.ten files at designtime. 
+   Fixed.
+3) FastLine.LinePen.Visible property non-
+   functional. Fixed.
+4) Shape series designtime positioning lost
+   at runtime. Fixed.
+5) Series Functions sometimes miscalculated when
+   using the Series.FillSampleValues() function.
+   Fixed.
+6) Default Order list previously not correctly 
+   set for array added data. Fixed.
+7) CLV and OBV Function editors not displaying
+   Volume series correctly. Fixed.
+8) ErrorBar series editor's Bar tab non-functional
+   in some aspects. Fixed.
+9) Axis Editor's Position tab not wholly
+   reflecting changes to Axis.PositionUnit.
+   Fixed.
+
+New features
+--------------
+1) DashPattern property added to ChartPen.
+
+
+=======================================
+Release Notes October 2006
+TeeChart.NET version 2 EVALUATION
+Build 2.0.2469.25746
+Compiled in .NET Framework 1.1
+Build 2.0.2469.25747
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================  
+	
+Bugfixes/changes
+--------------------------
+
+1) Improvements for TeeChart DHTML 
+   object support for Firefox browsers.
+2) Adding an AxisLabelItem didn't work
+   with some overloads of the 
+   AxisLabelItems.Add method in .NET v2.0. 
+   Fixed.
+3) Custom axes labels in build 2.0.2456.16161
+   drawn in incorrect position. Fixed.
+4) Setting Pen.Visible = false in 
+   CustomPolar series and Smith series left
+   a grey shadow. Fixed.
+5) Problem with WebChart serialization in 
+   Webforms introduced in build 
+   2.0.2456.16161. Fixed.
+6) Non-relevant buttons removed from Pie 
+   Series and Gauge series editors.
+7) Source code build KeyFile path incorrect
+   in build 2.0.2456.16161. Fixed.
+8) Pie series with values equal to zero
+   not drawing correctly. Fixed.
+9) Unicode support missing from VML export
+   format. Fixed.
+
+
+=======================================
+Release Notes September 2006
+TeeChart.NET version 2
+Build 2.0.2456.16161
+Compiled in .NET Framework 1.1
+Build 2.0.2456.16162
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+======================================= 
+	
+New in this version
+---------------------------
+
+1) CustomPolar.LabelsMargin property 
+   to defines the distance between the 
+   CustomPolar circle and the labels.  
+	 
+	
+Bugfixes/changes
+--------------------------
+
+1) Area series with Stairs and 
+   UseOrigin true was not drawn correctly.
+   Fixed.
+2) Back wall dimensions incorrect relative
+   to axes in 2D view. Fixed
+3) Aspect editor's rotation property
+   crashed under some circumstances. Fixed
+4) Pie series editor patterns non-functional
+   under some circumstances. Fixed.
+
+   For further Bugfixes/Changes and New Features, 
+   please refer to the DEBUG BUILDs below.
+
+=======================================
+Release Notes 28th August 2006 DEBUG BUILD
+TeeChart.NET version 2
+Build 2.0.2431.17559
+Compiled in .NET Framework 1.1
+Build 2.0.2431.17560
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+New in this version
+---------------------------
+
+1) BollingerFunction Editor Button
+   added for UpperLine characteristics.  
+		
+Bugfixes/changes
+--------------------------
+
+1) Last DebugBuild problem with 
+   AxisLabel.LabelAsLocalTime. Fixed
+
+=======================================
+Release Notes August 2006 DEBUG BUILD
+TeeChart.NET version 2
+Build 2.0.2428.30426
+Compiled in .NET Framework 1.1
+Build 2.0.2428.30427
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+	
+Bugfixes/changes
+--------------------------
+
+1) Problem with internal call to
+   check StringLength. Fixed
+
+=======================================
+Release Notes August 2006 DEBUG BUILD
+TeeChart.NET version 2
+Build 2.0.2428.17694
+Compiled in .NET Framework 1.1
+Build 2.0.2428.17695
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+New in this version
+---------------------------
+1)  New AxisLabel.LabelAsLocalTime property
+    to display UTC Chart DateTime values
+    in Local Time.
+2)  SizeFloat and Unit properties added to
+    ChartFont class to support Font units.
+		
+Bugfixes/changes
+--------------------------
+1)  Cross PointerStyle not symmetrical.
+    Fixed.
+2)  WebChart now drag-movable at 
+    designtime in VSNET2005. Style 
+    attributes are now correctly applied 
+    to designtime Chart. 
+3)  WebCharts embedded in ASP.NET 2.0 
+    MasterPages unresponsive to Click
+    Events. Fixed.
+4)  Legend ScrollBar editor threw an 
+    exception when translated to a 
+    language other than English. Fixed.
+5)  ChartEditor component not correctly
+    hiding DataSource tab of a custom
+    Chart Editor. Fixed.
+6)  Commander ToolBar flickering when
+    Rotating a linked TeeChart. Fixed.
+7)  Exporting Data to file produced 
+    a read-only file in some circumstances.
+    Fixed.
+8)  Modifying the Series or Tools 
+    collections with Series or Tool events
+    or within a separate thread sometimes
+    threw an exception. Fixed.
+9)  Setting the Point color of Custom 
+    series with visible pointers was
+    painting the incorrect color. Fixed.
+10) DataGrid of Chart Editor's 'Data'
+    tab failing to update series when
+    edited. Fixed.
+11) Images assigned to walls and other 
+    shapes not appearing in when the 
+    chart is set to 3D. Fixed.
+12) Exporting to a TIFF file with RLE 
+    encoding caused a crash. Fixed.
+13) Using custom values for boxplot did
+    not automatically adjust axis scale.
+    Fixed.
+14) EPS export returned x00 chars. Fixed.
+15) DrawLine Tool's Pen non-functional. 
+    Fixed.
+16) Graphics3DGdiPlus.MeasureString threw
+    errors under some circumstances. 
+    Fixed.
+17) HighLow Series's Delete() method not
+    working correctly with some datasets.
+    Fixed.
+18) TeeChart in Atlas UpdatePanel 
+    attempted to process erroneous data
+    under some circumstances if other 
+    components on form updating. Now
+    resolved.
+19) Error on PieSeries when setting Border
+    to Visible False when Patterns 
+    selected. Now resolved.
+20) Problem when setting Label frequency
+    for for NumericLabels on ClockSeries.
+    Fixed.
+21) No T shown by default on ErrorSeries
+    Fixed.
+
+
+=======================================
+Release Notes June 2006 DEBUG BUILD
+TeeChart.NET version 2
+Build 2.0.2351.18995
+Compiled in .NET Framework 1.1
+Build 2.0.2351.18996
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+Bugfixes/changes
+--------------------------
+1)  Pie series elevation failed under
+    some circumstances. Fixed.
+2)  VertAxis setting sometimes lost
+    after Series.ChangeType performed.
+    Fixed.
+3)  In some series (e.g. Tower) the 
+    mark values were drawn outside 
+    their mark boxes when the rotate 
+    angle was greater than 0. Fixed.
+4)  Adding values with an associated 
+    label to a Serie caused sometimes
+    an unhandled exception, depending
+    on the order of addition. Fixed.
+5)  Mark tool tip caused and unhandled
+    exception when used over Pie or 
+    Donut series created through the
+    ChangeType series method.
+6)  In some cases, DownSampling 
+    function caused an unhandled 
+    exception when the associated 
+    serie was filled with an array of
+    values. Fixed.
+7)  Memory allocation of custom axes 
+    labels improved.
+8)  DrawLine Tool: mouse clicks are 
+    only captured inside the Chart
+    axes.
+9)  ClickSeries event didn't fired 
+    correctly for HighLow series.
+    Fixed.
+10) Populating series using an Int16 
+    array wasn't supported. Fixed.
+11) Setting shape transparency
+    produced an error under some
+    circumstances. Fixed.
+
+
+
+
+=======================================
+Release Notes May 2006
+TeeChart.NET version 2
+Build 2.0.2306.26231
+Compiled in .NET Framework 1.1
+Build 2.0.2306.26232
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+Bugfixes/changes
+--------------------------
+1)  Speed improvements for WebChart 
+    Httphandler caching system.
+2)  3D Bar/Point/Candle series with 
+    border not visible and transparency
+    greater than 0 displayed the back 
+    border edge of the cube incorrectly.
+    Fixed.
+3)  Smoothing function didn't work
+    properly under some circumstances.
+    Fixed.
+4)  In a chart with Several circular 
+    series of different types (eg, 
+    Polar and Pie), all of them were
+    forced to have a circle of the 
+    same dimensions. Fixed.
+5)  Axis tool editor caused an
+    unhandled exception when the tool
+    was assigned to a custom axis.
+    Fixed.
+6)  When a Draw line tool was active
+    with its EnableDraw property set to 
+    false it was not allowed to perform
+    zooming to the chart. Fixed.
+7)  Changing the ValueList Order via the
+    Chart Editor didn't correctly paint
+    the chart under all circumstances.
+    Fixed.
+8)  The TChart class's Enter event non-
+    functional. Fixed.
+9)  Left axis title was not correctly
+    positioned under certain label 
+    values. Fixed.
+10) Latest TeeChart.Pocket.dll flickered 
+    under some circumstances.
+    Fixed.
+11) When populating series with
+    non-ordered points, marks weren't 
+    always displayed properly. Fixed.
+12) Eliminated unhandled exception
+    when importing a chart which had 
+    a Mark Tip tool.
+13) Exporting series with X,Y values to
+    XML format caused X,Y attributes
+    appear twice in each point node. 
+    Fixed.
+15) Custom3DPalette series (tower, map, 
+    etc.) no longer display the first 
+    value in a different color when 
+    using the color range mode.
+16) Changes to PrintPreview options were
+    not taking effect for TeeChart 
+    assemblies compiled with Framework 2.
+    Now resolved.
+17) Zoom direction changed at design-time 
+    non-functional. Fixed.
+18) ScrollBarDrawStyle.WhenNeeded
+    non-functional. Fixed.
+19) Change event in Cursor Tool is no
+    longer called when the mouse is
+    not moving.
+20) Eliminated serialization error in
+    VS2005 when adding a map serie to a
+    form and trying to edit the form's
+    code.
+21) Shape series: brush transparency 
+    and gradient didn't work properly.
+    Fixed.
+22) LegendScrollBar tool:
+    - the scroll bar disappeared after
+      some scrolling down if DrawStyle 
+      was set to WhenNeeded. Fixed.
+    - improved detection of mouse clicks
+      and thumb size more accurated
+      according to the number of items.
+23) Gantt tool DragBar and ResizeBar 
+    events were not always fired
+    correctly. Fixed.
+24) Donut series raised an error when
+    drawing only one slice or zero
+    value slices. Fixed.
+25) Adding values with an associated 
+    color to a Serie caused, sometimes,
+    wrong color assignments depending
+    on the order of addition.
+26) New line event in DrawLine tool was 
+    not always fired correctly. Fixed.
+
+    
+
+ 
+=======================================
+Release Notes February 2006 DEBUG BUILD
+TeeChart.NET version 2
+Build 2.0.2242.29273
+Compiled in .NET Framework 1.1
+Build 2.0.2242.29274
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+Bugfixes/changes
+--------------------------
+1)  No more than 2000 Custom labels
+    could be added to the chart at any
+    one time. Fixed.
+2)  Named DataTables were not being 
+    correctly deserialized from native
+    ten files. Fixed.
+3)  The properties of some functions
+    were sometimes not being correctly 
+    displayed in the chart editor. 
+    Fixed.
+4)  Tower series editor. The items in the
+    Style combo box were not correctly
+    displayed. Fixed.
+5)  AutomaticMinumum / AutomaticMaximum
+    Axis properties were not being 
+    correctly deserialized from native 
+    ten files. Fixed.
+6)  Numeric edit box controls in some
+    editors caused an unhandled exception
+    when entering wrong values. Fixed.
+7)  Pie series not being drawn correctly
+    under a few specific circumstances.
+8)  Dotted lines incorrectly drawn in 
+    Metafiles upon export. Fixed.
+9)  Commander Label obscured Custom 
+    content on the Commander Bar. Now
+    resolved by giving full control to
+    Label characteristics.
+10) Gauge and Map series editors 
+    caused and Unhandled exception
+    depending on the order of edition.
+    Fixed.
+11) TextChanged event has been synchronized
+    with ValueChanged event in most
+    NumericUpDown controls from editors.
+12) WebChart Zoom was not functioning 
+    correctly for relatively positioned
+    Charts. Now resolved.
+  
+  
+ 
+=======================================
+Release Notes January 2006
+TeeChart.NET version 2 DEBUG BUILD
+Build 2.0.2207.17143
+Compiled in .NET Framework 1.1
+Build 2.0.2207.17144
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/index.php
+=======================================
+
+New in this version
+---------------------------
+1)  Derivatives of the BindingSource
+    class now support as DataSources 
+    of Series at designtime and runtime.
+
+Bugfixes/changes
+--------------------------
+1)  Line Series Pointers not painted when 
+    penultimate value is null. Fixed.
+2)  SeriesDataSource ChartEditorTab not 
+    being hidden under some circumstances.
+    Fixed.
+3)  New SeriesList value added to enum
+    ChartEditorTab which enables the Chart 
+    Series tab to be hidden.
+4)  Speed improvements have been made to 
+    the ColorGrid series.
+5)  Chart series duplicated when Localizable
+    set to true in a .NET 2.0 WinForm. Fixed.
+6)  Chart sometimes threw compile time 
+    exceptions in a Visual C++ 2005 
+    Windows Forms Application. Fixed.
+	
+
+=======================================
+
+Release Notes December 2005
+TeeChart.NET version 2
+Build 2.0.2179.21171
+Compiled in .NET Framework 1.1
+Build 2.0.2179.21172
+Compiled in .NET Framework 2.0
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/modules.php?name=Forums
+=======================================
+
+New in this version
+---------------------------
+
+1)  New AnnotationTool CustomSize property enables
+    custom values for Height and Width.
+2)  New AxisLabels.Clicked method.
+3)  Axis.StartPosition and Axis.EndPosition can
+    now be defined in Pixels using 
+    Axis.PositionUnits.
+4)  New overload of Series.Add method now takes 
+    long and long[].
+5)  New overload of Series.Add method now takes
+    generic type T (only in .NET Framework v2.0).
+6)  DrawLineItem now has a Pen property enabling
+    individual drawlines to be assigned different
+    colors etc.
+7)  CalendarSeries Next and Previous Buttons now
+    visible and clickeable in both winforms and
+    webforms.
+8)  The OpenGL component can now be used in 
+    conjunction with a WebChart on a WebForm.
+9)  Clicked() method implemented for TriSurface 
+    series enabling MarksTip functionality on it.
+10) Bar and Horizontal Bar series have a new
+    property: TickLines, which is a Pen that allows
+    displaying "tick" lines across each bar.
+11) Candle series have a new property: HighLowPen, 
+    which is a Pen that allows customizing the
+    High and Low lines of the candle.
+12) Points3D series have a new property: BaseLine,
+    which is a Pen that draws a line from each point
+    to the bottom of the vertical axis.
+13) New palettes for 3D grid serie types: Inverted
+    gray and Rainbow.
+14) New PolarBar series type.
+15) New LightTool to give a 2D lighting effect on
+    your chart.
+16) New Smoothing Function Editor.
+17) New AxisArrow Click event.
+18) WebChart now includes option to retrieve Charts
+    via Page cache or via internal HttpHandler. Neither
+    format generates temporary files and both methods
+    auto-remove cache entries.
+19) Excluding ChartEditorOptions.Change from  
+    Steema.TeeChart.Editor.Options now disables
+    changing series type by double clicking within
+    the ChartListBox.
+20) Chart Series can be grouped. Series groups can 
+    optionally be displayed at the chart editor.
+    The main purpose of groups is to have an easy 
+    way to show or hide multiple series, that is, 
+    show or hide individual groups of series.
+21) CrossTabSource: new series datasource and component
+    to provide crosstab database support.
+
+Bugfixes/changes
+--------------------------
+
+1)  Default printer margins were not able to
+    be changed via code. Corrected.
+2)  Improvements made to CursorTool drawing.
+3)  AnnotationTool TextAlignment improved.
+4)  Speed of Data export for medium to large 
+    datasets now exponentially improved.
+5)  Speed of drawing of SeriesMarks on a partial
+    ColorGrid series exponentially improved.
+6)  Improvments made to DrawLineTool drawing.
+7)  Corrected different errors for Candle series: 
+     -Wrong detection of Click event.
+     -Legend items color display.
+     -Minor issues in the associated series editor.
+8)  Callout attributes from SeriesMarks now saved 
+    correctly at design time.
+9)  WebChart control dependent on Designtime
+    (registry) license at runtime with compiled
+    licenses.licx file. Fixed.
+10) Corrected some refreshing problems in the
+    ChartListBox component.
+11) Series point colours lost when zooming in 
+    WebChart. Fixed.
+12) Minor ticks length property allows negative
+    values in axis editor.
+13) MarksTip tool display corrected for 
+    overlapping points.
+14) Importing *.ten file to Chart connected to
+    Commander broke the link. Fixed.
+15) Corrected unhandled exception in Cursor tool
+    editor when changing the series.
+16) Corrected error in the drawing of minor ticks
+    in axes with logarithmic scale.
+17) In some situations an axis didn't detect it 
+    had associated a DateTime scale. Now fixed.
+18) The HotSpots tool wasn't working correctly 
+    with the FastLine Series. Fixed.
+19) The HideTabs property of the Editor component
+    was not hiding all combinations of tabs.
+    Fixed.
+20) Hotspots for Line series with pointers were
+    not being correctly created. Fixed.
+21) GanttTool was causing Gantt bars to disappear
+    when AllowDrag set to false. Fixed.
+22) WebChart Zoom repeating zooms when Posts 
+    occurring from Post elements (eg. Button) on
+    page. Now resolved. See documentation for
+    SetCurrentZoom for more information.
+23) Changed some wrong colors in palettes and
+    themes.
+24) Series Labels and DateTime values were not
+    properly displayed when using DBNull values 
+    in databases. Fixed.
+25) Fix for text file import via the chart
+    editor when language other than English
+    selected.
+26) Sphere and Polished sphere styles ignore 
+    clipping regions applied to them 
+    via Graphics3D.ClipRectangle(). Fixed.
+27) Custom polar series:
+    -If not circled, some values were drawn
+     outside the ellipse and the chart. Fixed.
+    -In a chart with several series, some circled
+     and some not, the values were not displayed
+     correctly. Fixed.
+28) GrayScale property fixed for 
+    CopyToClipboard method.
+29) Text import set at designtime sometimes 
+    not displaying correctly at runtime. Fixed.
+30) Custom axes not displaying correctly in
+    the Series->General Tab of a non-English 
+    language Chart Editor. Fixed.
+31) A number of small translation problems 
+    within the Chart Editor have been fixed.
+32) WebChart zooming code wasn't Mozilla 
+    compatible. Now resolved.
+33) Axis Title not displaying when Labels
+    set to not visible. Fixed.
+34) Pen Editor throwing exception when
+    DashCap set to non-Flat. Fixed.
+35) Unhandled exception fixed when setting the
+    series.DataSource to SingleRecordSource
+    through the editor.
+36) Rotated Text in OpenGL did not display.
+    Now corrected.
+37) Axis Title positioning improved on 3D
+    Rotation.
+38) If Series Color is set to Gradient
+    (ref. TF02011020) then the ChartEditor
+    Series List will now show the Gradient
+    in the Color selection box.
+39) Pie Series: Improved detection of slices.
+    
+
+
+=======================================
+
+Release Notes August 2005
+TeeChart.NET version 2
+Build 2.0.2040.15119
+=======================================
+Please send feedback to:
+http://www.teechart.net/support/modules.php?name=Forums
+=======================================
+
+New in this version
+---------------------------
+
+1) Clicked (mouseover) support added to the ColorGrid Series.
+2) The 'Clear' verb now asks for confirmation.
+3) Clicked (mouseover) support added to the Histogram Series.
+4) Clicked (mouseover) support added to the Horizontal Histogram Series.
+5) WebChart ZoomTool sensitivity increased to support double precision.
+6) New Legend Title functionality incorporated.
+
+Bugfixes/changes
+--------------------------
+
+1)  ChartListBox Drag and Drop functionality broken. Fixed.
+2)  Some designtime properties not being correctly 
+    serialised. Fixed.
+3)  ValueList DataMembers being occasionally overwritten 
+    after deserialisation. Fixed.
+4)  Fix for Custom Function serialization. Incorrect 
+    instancing resolved.
+5)  PDF Export failed. Now resolved.
+6)  Rectangle Shape rounded corner error corrected.
+7)  The legend didn't show the correct pattern for each line when the 
+    Chart contained several lines with pattern. Now resolved.
+8)  ColorGrid Series: MarkTips tool now works correctly for MouseClicks 
+    and MouseOver.
+9)  ColorGrid Series: Corrected different read errors when importing 
+    data from a text file.
+10) ColorGrid Series: Problem with Legend Style selection when Marks 
+    Visible now resolved.
+11) MarksItem class serialization failed. Fixed.
+12) Pie Focus: Fixed unhandled exception when moving the mouse over 
+    the slices.
+13) Improvements made to the default printer routines.
+14) Problems with WebChart Y positioning resolved when multiple Charts
+    exist on a WebForm now resolved.
+15) Editor Help button now responds correctly to custom helpfile setting.
+16) WebChart event order modified moving SaveViewState to later than 
+    Chart events in callback order.
+17) WebChart Width and Height were not correctly initialised for ZoomTool
+    calculations. Now corrected.
+18) Legend CheckBoxes non-functional when used with Legend ScrollBar. 
+    Fixed.
+19) Problems with clipping regions in the TeeChart.Pocket.dll. Now
+    corrected.
+20) Legend custom positions failing using the chart editor. Fixed.
+21) Surface series: Fixed unhandled exception that appeared when it was
+    filled with a big amount of data and the IrregularGrid property was
+    set to false.
+
+=======================================
+First TeeChart for .NET v2 Release:
+
+June 2005
+TeeChart.NET version 2
+Build 2.0.1992.14012
+=======================================

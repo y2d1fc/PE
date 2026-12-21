@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.SampleType, RWeb6.FormationPressure" table="tblWLSTCodes" dynamic-update="false">
+    <id name="ID" column="STAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <property name="STCodeType" column="STCodeType" />
+    <property name="STDesc" column="STDesc" />
+  </class>
+</hibernate-mapping>

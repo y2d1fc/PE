@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb.Infrastructure.Security.RWeb6Security.UserPermission, RWeb6.Infrastructure.Security" table="Well_User_Sec" dynamic-update="false">
+		<id name="ID" column="Well_User_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+    <!--<property name="Well" type="Guid" column="Well_ID" />-->
+    <many-to-one name="Well" class="RWeb6.BO.WellData.Well, RWeb6.WellData" column="Well_ID" cascade="none" />
+		<many-to-one name="User" class="RWeb.Infrastructure.Security.RWeb6Security.RWeb5User, RWeb6.Infrastructure.Security" column="Sec_User" cascade="none"/>
+		<property name="readAccess" access="field" column="Read_Access"  />
+    <property name="writeAccess" access="field" column="Write_Access" />
+    <property name="rowCheckSum" access="field" column="RowCheckSum" />
+	</class>
+</hibernate-mapping>

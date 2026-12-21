@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE dotfuscator SYSTEM "http://www.preemptive.com/dotfuscator/dtd/dotfuscator_v2.3.dtd">
+<dotfuscator version="2.3">
+  <!--This is application generated code. Do not edit manually.-->
+  <global />
+  <input>
+    <loadpaths />
+    <asmlist>
+      <inputassembly refid="2f6f30e7-6b51-49ff-a99b-1341f3f270d0">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="UI.Windows.LogDataControlLib.dll" />
+      </inputassembly>
+      <inputassembly refid="2848bf49-f5c1-4d98-8a9d-3dc63a4b1206">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Unit.dll" />
+      </inputassembly>
+      <inputassembly refid="b5cdcc14-4c10-4d2b-afde-f5d546dea470">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Unit.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="dd22c02e-a1b6-49a3-a8fb-61c3133432a7">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Wireline.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="c0340012-f290-42e9-ab03-ad6f80c248ef">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="AppUpdater.dll" />
+      </inputassembly>
+      <inputassembly refid="d37aea97-256f-4cbd-bf38-375777da4f5c">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="AutoUpdate.dll" />
+      </inputassembly>
+      <inputassembly refid="cae08b1a-5f6b-4a8e-a9d9-ccf24ea0de5c">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Diary.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="724b86e4-f4fb-4723-ab40-b66267ffad29">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="FW.Help.dll" />
+      </inputassembly>
+      <inputassembly refid="9d4254dc-265f-4d37-8f98-de83caf71046">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="FW.Persistence.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="72bf2d97-db4e-4886-93b6-0b892eab5399">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Importer.dll" />
+      </inputassembly>
+      <inputassembly refid="bfe66b90-ba7c-454f-bb01-5388e36597e5">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Importer.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="cfdccc17-f61e-4989-99ae-a554b78624cb">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="2f11759e-a1b3-489a-860f-777d70d4d7d4">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Layout.dll" />
+      </inputassembly>
+      <inputassembly refid="eba0feb6-5023-477b-96ae-5ef88b74d4a2">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Library.dll" />
+      </inputassembly>
+      <inputassembly refid="0e613c1c-403d-4a75-88f8-777ac9f4246a">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Module.dll" />
+      </inputassembly>
+      <inputassembly refid="cbafa0ec-a5b3-422b-8c51-094b86abc672">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.PressureExplorerLayout.dll" />
+      </inputassembly>
+      <inputassembly refid="434c9045-1844-453e-bbdb-bac281667d01">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Security.Authentication.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="22acbcff-62fc-464d-8512-18b733a741f1">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Security.Authorization.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="890f1423-8195-474f-83d9-56811f95901c">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.Security.Permissions.dll" />
+      </inputassembly>
+      <inputassembly refid="c90afe64-22a8-4b4c-ac63-af250e76da45">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.SharedUI.dll" />
+      </inputassembly>
+      <inputassembly refid="53ea903b-3f8b-4ed6-86cd-f0a1c5a0fb86">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="Infrastructure.SharedUI.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="33388092-f391-4b68-8461-a6fe127cb3ad">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="LogDataOnPE.dll" />
+      </inputassembly>
+      <inputassembly refid="9fa164b9-deaa-4600-ba25-f38d6b9fafb2">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="LogDataOnPE.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="b7e721f1-efd2-4ae6-89b8-425ea8d2c093">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="PDSIDataSyncNET.dll" />
+      </inputassembly>
+      <inputassembly refid="fc630849-e21a-4045-81d2-4aff02c1828b">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="PressureExplorer.dll" />
+      </inputassembly>
+      <inputassembly refid="4d14153f-0927-42c6-a65a-9eec6ffefa39">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="PressureExplorer.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="fbdc4c0e-df49-4cc0-aac9-8e86dadf0454">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="PressureExplorer.Mobility.dll" />
+      </inputassembly>
+      <inputassembly refid="9dfb4b3c-e70d-4dbb-a512-86ba957887c5">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="PropertyGridEx.dll" />
+      </inputassembly>
+      <inputassembly refid="105ef914-00a4-49b3-9b8a-0288412c45f1">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.BO.Geography.dll" />
+      </inputassembly>
+      <inputassembly refid="51e38624-b513-423f-abf9-54c23eade5aa">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.BO.Geology.dll" />
+      </inputassembly>
+      <inputassembly refid="8b42acb1-1503-43f8-9379-5790e1098d7d">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.BO.Importer.dll" />
+      </inputassembly>
+      <inputassembly refid="fcd9b760-59a8-447d-8115-2cda6e9f8ced">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.BO.LogData.dll" />
+      </inputassembly>
+      <inputassembly refid="39c44a7d-33d5-4f37-8347-0df6b4be1e69">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Contractors.dll" />
+      </inputassembly>
+      <inputassembly refid="e508747c-a215-4654-ad6d-b6f1fe81c099">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Contractors.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="97ed16fd-e8ac-4318-bc80-32226355193f">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Diary.dll" />
+      </inputassembly>
+      <inputassembly refid="4cb4cc36-50ca-4337-b8e2-63661ba69ebd">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FormationPressure.dll" />
+      </inputassembly>
+      <inputassembly refid="3c3a293e-133d-42f2-a75f-025e7ce6ec4b">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FormationPressure.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="83c5ee5c-f928-41c4-ab91-d8c7af5d3f73">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.Administration.dll" />
+      </inputassembly>
+      <inputassembly refid="2556be02-5c0f-40b3-a322-5793bd35fb7d">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.AttributeHandler.dll" />
+      </inputassembly>
+      <inputassembly refid="579423b0-d218-4413-beb4-4a8bcd339d58">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.Help.dll" />
+      </inputassembly>
+      <inputassembly refid="95bf6a7f-2f5c-4fbe-a34c-a94251000824">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.License.dll" />
+      </inputassembly>
+      <inputassembly refid="59651563-fd4f-445b-a12d-a7750ea4d9d3">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.License.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="e42d6d8c-59b8-4898-94ab-629635c32634">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.Persistence.dll" />
+      </inputassembly>
+      <inputassembly refid="57fe6495-3aa1-42ef-bead-626da08a70c3">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.SQLServer.DataSync.dll" />
+      </inputassembly>
+      <inputassembly refid="4ea18160-91d2-4d52-b272-a3631c34a5cd">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.SQLServer.dll" />
+      </inputassembly>
+      <inputassembly refid="945e2cd5-4691-47df-a73c-0c9f3256fe55">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.FW.Templates.dll" />
+      </inputassembly>
+      <inputassembly refid="b2870c7d-99a8-444b-8257-12c119b772a9">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Geography.dll" />
+      </inputassembly>
+      <inputassembly refid="ef7a8bf1-9124-4f6e-90bc-14929834692e">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Geography.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="0c914f94-5c65-4029-96c6-055ecf6202f1">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Geology.dll" />
+      </inputassembly>
+      <inputassembly refid="0b53682e-537c-466b-b61f-1df13f6bc2e7">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Geology.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="4f964c5e-1006-433d-bc9a-327e031a2f14">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Infrastructure.Security.dll" />
+      </inputassembly>
+      <inputassembly refid="b47d35cc-89b7-4b24-a11b-4ad1152e72ab">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Login.dll" />
+      </inputassembly>
+      <inputassembly refid="d30e8a29-e4f1-4deb-b3be-ec41adf8e9d4">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.UI.Windows.Base.dll" />
+      </inputassembly>
+      <inputassembly refid="7b330f9c-c509-4ef2-b9f6-e8c72636afa4">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.UI.Windows.Chart.dll" />
+      </inputassembly>
+      <inputassembly refid="ebd23e12-7217-4ed8-a0dd-aa07adee4bc2">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.UI.Windows.Controls.dll" />
+      </inputassembly>
+      <inputassembly refid="a6ff8155-e412-44ce-b70c-fc04cbc865cb">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.UI.Windows.Database.dll" />
+      </inputassembly>
+      <inputassembly refid="57da06f6-0708-40f4-ab73-f5e7f8cbc321">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.UI.Windows.Templates.dll" />
+      </inputassembly>
+      <inputassembly refid="a933f2ee-f57d-4dbd-a026-c955f7d095b5">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.WellData.dll" />
+      </inputassembly>
+      <inputassembly refid="99658408-16e1-4359-8130-f630563feef8">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.WellData.Interface.dll" />
+      </inputassembly>
+      <inputassembly refid="162d60fe-a674-4bb2-9ed8-ee481508047b">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <option>transformxaml</option>
+        <file dir="C:\SVN PE\Project\PE\output.new\Debug" name="RWeb6.Wireline.dll" />
+      </inputassembly>
+    </asmlist>
+  </input>
+  <output>
+    <file dir="${configdir}\Dotfuscated" />
+  </output>
+  <renaming>
+    <option>keepnamespace</option>
+    <option>xmlserialization</option>
+    <mapping>
+      <mapoutput overwrite="true">
+        <file dir="${configdir}\Dotfuscated" name="Map.xml" />
+      </mapoutput>
+    </mapping>
+    <referencerulelist>
+      <referencerule rulekey="{89769974-93E9-4e71-8D92-BE70E855ACFC}" />
+    </referencerulelist>
+  </renaming>
+  <sos mergeruntime="true">
+    <option>disable</option>
+    <option>dontsendtamper</option>
+  </sos>
+  <smartobfuscation>
+    <option>disable</option>
+    <smartobfuscationreport verbosity="all" overwrite="false" />
+  </smartobfuscation>
+</dotfuscator>

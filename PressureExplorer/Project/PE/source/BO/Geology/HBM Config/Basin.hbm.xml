@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Geology.Basin, RWeb6.BO.Geology" table="LU_Basins" dynamic-update="false">
+		<!--
+		<composite-id>
+			<key-property name="ID" column="BasinID" />
+			<key-property name="DataSourceID" column="DataSourceID" />
+		</composite-id>
+		-->
+		<id name="ID" column="BasinID" type="Int32" unsaved-value="none">
+			<generator class="assigned"/>
+		</id>
+		<property name="DataSourceID" column="DataSourceID" type="Guid"/>
+		<property name="BasinName" column="Basin_Name" type="String" length="50" />
+		<property name="BasinShortName" column="Basin_Short_Name" type="String" length="10" />
+		<many-to-one name="Country" class="RWeb6.BO.Geography.Country, RWeb6.BO.Geography" column="Country_ID" cascade="none" not-null="false" />
+		<property name="GeographicArea" column="Geographic_Area" type="String" length="255" />
+	</class>
+</hibernate-mapping>

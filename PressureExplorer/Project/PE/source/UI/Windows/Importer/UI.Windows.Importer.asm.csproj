@@ -1,0 +1,130 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{47EADF59-A595-4BD1-9277-6A4B01E66AFE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb6.UI.Windows.Importer</RootNamespace>
+    <AssemblyName>RWeb6.UI.Windows.Importer</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\output\UI\Windows\Importer\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\..\output\UI\Windows\Importer\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDataSource.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyVersionInfo.cs" />
+    <Compile Include="ImporterDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImporterDialog.Designer.cs">
+      <DependentUpon>ImporterDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BO\Importer\BO.Importer.asm.csproj">
+      <Project>{264D3A57-3100-4F2B-B7A7-B450D864C65E}</Project>
+      <Name>BO.Importer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\ContractorData\ContractorData\Contractors.asm.csproj">
+      <Project>{D6F197EC-F083-47A0-A5AB-E5DC50BA18A0}</Project>
+      <Name>Contractors</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FormationPressureModule\FormationPressure.Interface\FormationPressure.Interface.asm.csproj">
+      <Project>{1917CADB-6182-4084-AC2A-DFFDEDF89CFC}</Project>
+      <Name>FormationPressure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FormationPressureModule\FormationPressure\FormationPressure.asm.csproj">
+      <Project>{6851E183-16A6-4F38-8CCD-DE2953FD6AF7}</Project>
+      <Name>FormationPressure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Persistence.Interface\FW.Persistence.Interface.asm.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Persistence\FW.Persistence.asm.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Units\FW.Units.asm.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.asm.csproj">
+      <Project>{EBE5D200-3F18-4CA9-8D55-2054460E2A72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WellDataModule\WellData.Interface\WellData.Interface.asm.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WellDataModule\WellData\WellData.asm.csproj">
+      <Project>{D59F479B-7D4D-4163-8FDE-DDA04B518FC2}</Project>
+      <Name>WellData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WirelineModule\Wireline.Interface\Wireline.Interface.asm.csproj">
+      <Project>{5F332D06-BC13-4C73-A76D-AF4AAA9BDD1E}</Project>
+      <Name>Wireline.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WirelineModule\Wireline\Wireline.asm.csproj">
+      <Project>{16730355-FDC3-46FF-B997-F669894B0289}</Project>
+      <Name>Wireline</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Base\UI.Windows.Base.asm.csproj">
+      <Project>{804A8F3D-6889-4DD1-88B8-1093E51F26AD}</Project>
+      <Name>UI.Windows.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ImporterDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ImporterDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

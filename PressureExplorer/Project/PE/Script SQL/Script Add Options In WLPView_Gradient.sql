@@ -1,0 +1,1 @@
+ALTER TABLE WLPView_Gradient ADD Options nvarchar(10) NULL

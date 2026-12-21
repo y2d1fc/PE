@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Geology.Formation, RWeb6.BO.Geology" table="LU_Formations" dynamic-update="false">
+		<!--<composite-id>
+			<key-property name="ID" column="FormationID" />
+			<key-property name="BasinID" column="BasinID" />
+			<key-property name="DataSourceID" column="DataSourceID" /> 
+		
+		</composite-id>-->
+    <id name="ID" column="FormationID" type="Int32" unsaved-value="none">
+      <generator class="assigned"/>
+    </id>
+    <property name="BasinID" column="BasinID" />
+    <property name="DataSourceID" column="DataSourceID" />
+    <!--<property name="ID" column="FormationID" />
+    <property name="BasinID" column="BasinID" />
+    <property name="DataSourceID" column="DataSourceID" />-->
+		<property name="FormationName" column="Formation_Name" />
+		<property name="PreferredName" column="Preferred_name" />
+		<property name="OldName" column="Old_name" />
+		<property name="AgsoID" column="AGSO_Id" type="Int32"/>
+    <!--<property name="Currency" column="Currency" type="RWeb6.BO.Geology.IUserType.YesNoType,RWeb6.BO.Geology" />-->
+    <property name="Currency" column="Currency" />
+		<property name="Status" column="Status" />
+		<property name="MinimumAge" column="Age_min" />
+		<property name="MaximumAge" column="Age_max" />
+		<property name="ParentUnit" column="Parent_unit" />
+		<property name="OverlyingUnit" column="Overlying_unit" />
+		<property name="UnderlyingUnit" column="Underlying_unit" />
+		<property name="Comments" column="Comments" />
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,251 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{67E9CE58-A696-40AA-AC16-F8297663F93C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb.Infrastructure.SharedUI</RootNamespace>
+    <AssemblyName>Infrastructure.SharedUI</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\output\Infrastructure\Shell\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\..\output\Infrastructure\Shell\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics.Practices.CompositeUI.WinForms, Version=1.0.20073.38, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\lib\Infragistics.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.Misc.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDock.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinExplorerBar.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinListBar.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinStatusBar.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinTabbedMdi.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinToolbars.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Module.cs" />
+    <Compile Include="ModuleController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Constants\CommandNames.cs" />
+    <Compile Include="Constants\EventTopicNames.cs" />
+    <Compile Include="Constants\UIExtensionSiteNames.cs" />
+    <Compile Include="Constants\WorkspaceNames.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\NavigationService.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Services\ToolbarExtentionService.cs" />
+    <Compile Include="Views\DatagridView\DatagridView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\DatagridView\DatagridView.Designer.cs">
+      <DependentUpon>DatagridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DatagridView\DatagridView.GeneratedCode.cs">
+      <DependentUpon>DatagridView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\DatagridView\DatagridViewPresenter.cs" />
+    <Compile Include="Views\DatagridView\DatagridViewPresenter.GeneratedCode.cs">
+      <DependentUpon>DatagridViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DatagridView\IDatagridView.cs" />
+    <Compile Include="Views\frmPreferences.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\frmPreferences.Designer.cs">
+      <DependentUpon>frmPreferences.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\frmStyle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\frmStyle.Designer.cs">
+      <DependentUpon>frmStyle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PropertyEditorView\IPropertyEditorView.cs" />
+    <Compile Include="Views\PropertyEditorView\PropertyEditorView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PropertyEditorView\PropertyEditorView.Designer.cs">
+      <DependentUpon>PropertyEditorView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PropertyEditorView\PropertyEditorViewView.GeneratedCode.cs">
+      <DependentUpon>PropertyEditorView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PropertyEditorView\PropertyEditorViewPresenter.cs" />
+    <Compile Include="Views\PropertyEditorView\PropertyEditorViewViewPresenter.GeneratedCode.cs">
+      <DependentUpon>PropertyEditorViewPresenter.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SolutionDir)\Source\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{ebe5d200-3f18-4ca9-8d55-2054460e2a72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\FW.AttributeHandler\FW.AttributeHandler.csproj">
+      <Project>{8F19648D-14DF-4957-B0F1-576275A57E32}</Project>
+      <Name>FW.AttributeHandler</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Persistence.Interface\FW.Persistence.Interface.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\SQLServer\FW.SQLServer.csproj">
+      <Project>{6FAD92C4-6815-420B-A4F7-67361ABAAE77}</Project>
+      <Name>FW.SQLServer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\FW\Units\FW.Units.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\UI\Windows\Base\UI.Windows.Base.csproj">
+      <Project>{804A8F3D-6889-4DD1-88B8-1093E51F26AD}</Project>
+      <Name>UI.Windows.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\UI\Windows\Controls\UI.Windows.Controls.csproj">
+      <Project>{3B7E7755-B119-4CBD-9C5E-DAFF1CAA2CA6}</Project>
+      <Name>UI.Windows.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\UI\Windows\Database\UI.Windows.Database.csproj">
+      <Project>{8AFE4212-6463-40FB-9DFC-D5C59F563A8C}</Project>
+      <Name>UI.Windows.Database</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WellDataModule\WellData.Interface\WellData.Interface.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure.Layout\Infrastructure.Layout.csproj">
+      <Project>{37A49FE0-0CAA-4646-AD1D-E710D3735E04}</Project>
+      <Name>Infrastructure.Layout</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure.Library\Infrastructure.Library.csproj">
+      <Project>{625380F7-F3AC-45BF-B680-DBC607784AC2}</Project>
+      <Name>Infrastructure.Library</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure.Security\Infrastructure.Security.Authentication.Interface\Infrastructure.Security.Authentication.Interface.csproj">
+      <Project>{6EEC1EFF-DB62-4939-B6BD-B9B8D68266F6}</Project>
+      <Name>Infrastructure.Security.Authentication.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure.Security\Infrastructure.Security\Infrastructure.Security.RWeb6Security.csproj">
+      <Project>{2594643B-1720-44EA-B0A0-16137CEA6805}</Project>
+      <Name>Infrastructure.Security.RWeb6Security</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Unit.Interface\Unit.Interface.csproj">
+      <Project>{AE510B70-FC7C-4E6F-9471-E882A0449BF1}</Project>
+      <Name>Unit.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infrastructure.SharedUI.Interface\Infrastructure.SharedUI.Interface.csproj">
+      <Project>{7ECBC23D-A870-490C-B11E-2FB511CCDD67}</Project>
+      <Name>Infrastructure.SharedUI.Interface</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\DatagridView\DatagridView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>DatagridView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\frmPreferences.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPreferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\frmStyle.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmStyle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\PropertyEditorView\PropertyEditorView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PropertyEditorView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+    <None Include="Resources\Print.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\Cancel.png" />
+    <Content Include="Images\Cancel2.png" />
+    <Content Include="Images\Delete.png" />
+    <Content Include="Images\Delete2.png" />
+    <Content Include="Images\Edit.png" />
+    <Content Include="Images\Edit2.png" />
+    <Content Include="Images\New.png" />
+    <Content Include="Images\New2.png" />
+    <Content Include="Images\Print.png" />
+    <Content Include="Images\Print2.png" />
+    <Content Include="Images\Save.png" />
+    <Content Include="Images\Save2.png" />
+    <Content Include="Resources\Sync.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

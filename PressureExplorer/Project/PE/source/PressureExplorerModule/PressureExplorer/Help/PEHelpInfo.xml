@@ -1,0 +1,25 @@
+﻿<HelpInfo>
+  <ModuleNumber>1</ModuleNumber>
+  <HelpFile>PressureExplorerHelp.chm</HelpFile>
+  <Control Name="PEMainView">
+    <Topic>Chart Area</Topic>
+  </Control>
+  <!--<Control Name="ultraTabSharedControlsPage2">
+    <Topic>Chart Area</Topic>
+  </Control>-->
+  <Control Name="WirelineRunSelector">
+    <Topic>Run Selector</Topic>
+  </Control>
+  <Control Name="PressureDataGrid">
+    <Topic>Pretest Data</Topic>
+  </Control>
+  <Control Name="PressureChartNavigator">
+    <Topic>Chart Navigator</Topic>
+  </Control>
+  <Control Name="PropertyList">
+    <Topic>Properties Editor</Topic>
+  </Control>
+  <Control Name="ViewList">
+    <Topic>View List</Topic>
+  </Control>
+</HelpInfo>

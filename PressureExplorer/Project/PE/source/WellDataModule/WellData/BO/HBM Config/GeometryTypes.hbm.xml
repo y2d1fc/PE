@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+    <class name="RWeb6.BO.WellData.GeometryTypes, RWeb6.WellData" table="GeometryTypes" dynamic-update="false">
+      <id name="ID" column="GeometryTypeID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+        <generator class="guid"/>
+      </id>
+      <property name="GeometryTypeCode" column="GeometryTypeCode" type="int" length="4" />
+      <property name="GeometryDescr" column="GeometryDescr" type="string" length="25" />
+    </class>
+  </hibernate-mapping>
+  

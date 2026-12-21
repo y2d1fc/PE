@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.Contractors.ContractorType, RWeb6.Contractors" table="LU_ContractorTypes" dynamic-update="false">
+    <id name="ID" column="ContractorTypeID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <property name="ContractorTypeName" column="ContractorType" type="String" length="50" />    
+  </class>
+</hibernate-mapping>

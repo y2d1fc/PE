@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.FormationPressure.FormationPressureSample, RWeb6.FormationPressure" table="Wireline_Sample_Table" dynamic-update="false">
+	  <id name="ID" column="WSAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+		  <generator class="guid"/>
+	  </id>
+	  <many-to-one name="FormationPressureData" class="RWeb6.BO.FormationPressure.FormationPressureData, RWeb6.FormationPressure" column="WPDAuto" cascade="none" not-null="false" />
+	  <property name="SampleDate" column="SampleDate" type="DateTime" />
+	  <property name="SampleType" column="SampleType" />
+	  <property name="SampleNumber" column="SampleNumber" />
+	  <component name="ChamberSize" class="RWeb6.FW.Units.QtyVolume, RWeb6.FW.Units">
+		  <property name="SIValue" type="Double" column="ChamberSize" />
+	  </component>
+	  <property name="ChamberNumber" column="ChamberNumber" />
+	  <component name="ChamberPressurePsig" class="RWeb6.FW.Units.QtyPressure, Rweb6.FW.Units">
+		  <property name="SIValue" type="Double" column="ChamberPressurepsig" />
+	  </component>
+	  <property name="Comments" column="Comments" />
+    <bag name="FluidSamples" cascade="delete" inverse="true" lazy="true">
+      <key column="WSAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.FormationFluidSample, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="GasSamples" cascade="delete" inverse="true" lazy="true">
+      <key column="WSAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.FormationGasSample, RWeb6.FormationPressure" />
+    </bag>
+    <bag name="HydrocarbonSamples" cascade="delete" inverse="true" lazy="true">
+      <key column="WSAuto" />
+      <one-to-many class="RWeb6.BO.FormationPressure.FormationHydrocarbonSample, RWeb6.FormationPressure" />
+    </bag>
+	</class>
+</hibernate-mapping>

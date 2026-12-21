@@ -1,0 +1,543 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6851E183-16A6-4F38-8CCD-DE2953FD6AF7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb6.FormationPressure</RootNamespace>
+    <AssemblyName>RWeb6.FormationPressure</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics.Practices.CompositeUI.WinForms, Version=1.0.20073.38, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\Infragistics.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics2.Excel.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.Misc.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinCalcManager.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDataSource.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinDock.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.ExcelExport.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinListView.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinStatusBar.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinTabControl.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinToolbars.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TeeChart, Version=2.0.2586.24039, Culture=neutral, PublicKeyToken=9c8126276c77bdb7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\teechart\TeeChart.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyVersionInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BO\FormationFluidSample.cs" />
+    <Compile Include="BO\FormationGasSample.cs" />
+    <Compile Include="BO\FormationHydrocarbonSample.cs" />
+    <Compile Include="BO\FormationLWDPressureData.cs" />
+    <Compile Include="BO\FormationPressureData.cs" />
+    <Compile Include="BO\FormationPressureDataCol.cs" />
+    <Compile Include="BO\FormationPressureException.cs" />
+    <Compile Include="BO\FormationPressureFacade.cs" />
+    <Compile Include="BO\FormationPressureSample.cs" />
+    <Compile Include="BO\FormationWirelinePressureData.cs" />
+    <Compile Include="BO\GraphView\DataRun.cs" />
+    <Compile Include="BO\GraphView\Font.cs" />
+    <Compile Include="BO\GraphView\Gradient.cs" />
+    <Compile Include="BO\GraphView\GradientPoint.cs" />
+    <Compile Include="BO\GraphView\GradientPointChangedEventArgs.cs" />
+    <Compile Include="BO\GraphView\Line.cs" />
+    <Compile Include="BO\GraphView\Plot.cs" />
+    <Compile Include="BO\GraphView\PlotAxis.cs" />
+    <Compile Include="BO\GraphView\PlotAxisX.cs" />
+    <Compile Include="BO\GraphView\PlotAxisY.cs" />
+    <Compile Include="BO\GraphView\PlotSeries.cs" />
+    <Compile Include="BO\GraphView\PlotSeriesColor.cs" />
+    <Compile Include="BO\GraphView\PlotSeriesShape.cs" />
+    <Compile Include="BO\GraphView\Text.cs" />
+    <Compile Include="BO\GraphView\View.cs" />
+    <Compile Include="BO\GraphView\ViewAttribute.cs" />
+    <Compile Include="BO\GraphView\ViewCol.cs" />
+    <Compile Include="BO\GraphView\ViewCurve.cs" />
+    <Compile Include="BO\SampleGas.cs" />
+    <Compile Include="BO\SampleHydrocarbon.cs" />
+    <Compile Include="BO\SampleTable.cs" />
+    <Compile Include="BO\SampleType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BO\SampleWaterFiltrateMud_Data.cs" />
+    <Compile Include="Module.cs" />
+    <Compile Include="ModuleController.cs" />
+    <Compile Include="Constants\CommandNames.cs" />
+    <Compile Include="Constants\EventTopicNames.cs" />
+    <Compile Include="Constants\UIExtensionSiteNames.cs" />
+    <Compile Include="Constants\WorkspaceNames.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UI\GradientConfirmationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\GradientConfirmationDialog.designer.cs">
+      <DependentUpon>GradientConfirmationDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\GridFieldChooserDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\GridFieldChooserDialog.Designer.cs">
+      <DependentUpon>GridFieldChooserDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\IPressureViewObject.cs" />
+    <Compile Include="UI\LabelEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\LabelEditor.Designer.cs">
+      <DependentUpon>LabelEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\LabelTitleEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\LabelTitleEditor.Designer.cs">
+      <DependentUpon>LabelTitleEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureChart.ChartItemCollection.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChart.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChart.Designer.cs">
+      <DependentUpon>PressureChart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureChartDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartDialog.Designer.cs">
+      <DependentUpon>PressureChartDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureChartHorizontalLine.cs" />
+    <Compile Include="UI\PressureChartLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartLabelTitle.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartLabelTitleAttribute.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartLegend.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartLine.cs" />
+    <Compile Include="UI\PressureChartLineDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartLineDialog.Designer.cs">
+      <DependentUpon>PressureChartLineDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureChartNavigator.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartNavigator.Designer.cs">
+      <DependentUpon>PressureChartNavigator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureChartPoint.cs" />
+    <Compile Include="UI\PressureChartSeries.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartText.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartTrendLine.cs" />
+    <Compile Include="UI\PressureChartZones.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\PressureChartZones.Designer.cs">
+      <DependentUpon>PressureChartZones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureDataGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\PressureDataGrid.Designer.cs">
+      <DependentUpon>PressureDataGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\PressureDepthSeries.cs" />
+    <Compile Include="UI\PressureSample.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\PressureSample.Designer.cs">
+      <DependentUpon>PressureSample.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SeriesColor.cs" />
+    <Compile Include="UI\SeriesPointIconUtil.cs" />
+    <Compile Include="UI\Settings.cs" />
+    <Compile Include="UI\SeriesPointIcon.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SeriesPointIcon.resx</DependentUpon>
+    </Compile>
+    <Compile Include="UI\ViewList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\ViewList.Designer.cs">
+      <DependentUpon>ViewList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\WirelinePressurePlotter.cs" />
+    <Compile Include="Views\ChartNavigatorView\ChartNavigatorView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ChartNavigatorView\ChartNavigatorView.Designer.cs">
+      <DependentUpon>ChartNavigatorView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ChartNavigatorView\ChartNavigatorView.GeneratedCode.cs">
+      <DependentUpon>ChartNavigatorView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ChartNavigatorView\ChartNavigatorViewPresenter.cs" />
+    <Compile Include="Views\ChartNavigatorView\ChartNavigatorViewPresenter.GeneratedCode.cs">
+      <DependentUpon>ChartNavigatorViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ChartNavigatorView\IChartNavigatorView.cs" />
+    <Compile Include="Views\PretestDataView\IPretestDataView.cs" />
+    <Compile Include="Views\PretestDataView\PretestDataView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PretestDataView\PretestDataView.Designer.cs">
+      <DependentUpon>PretestDataView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PretestDataView\PretestDataView.GeneratedCode.cs">
+      <DependentUpon>PretestDataView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PretestDataView\PretestDataViewPresenter.cs" />
+    <Compile Include="Views\PretestDataView\PretestDataViewPresenter.GeneratedCode.cs">
+      <DependentUpon>PretestDataViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PropertyListView\IPropertyListView.cs" />
+    <Compile Include="Views\PropertyListView\PropertyListView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PropertyListView\PropertyListView.Designer.cs">
+      <DependentUpon>PropertyListView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PropertyListView\PropertyListView.GeneratedCode.cs">
+      <DependentUpon>PropertyListView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\PropertyListView\PropertyListViewPresenter.cs" />
+    <Compile Include="Views\PropertyListView\PropertyListViewPresenter.GeneratedCode.cs">
+      <DependentUpon>PropertyListViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ViewListView\IViewListView.cs" />
+    <Compile Include="Views\ViewListView\ViewListView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ViewListView\ViewListView.Designer.cs">
+      <DependentUpon>ViewListView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ViewListView\ViewListView.GeneratedCode.cs">
+      <DependentUpon>ViewListView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ViewListView\ViewListViewPresenter.cs" />
+    <Compile Include="Views\ViewListView\ViewListViewPresenter.GeneratedCode.cs">
+      <DependentUpon>ViewListViewPresenter.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\BO\Geography\BO.Geography.csproj">
+      <Project>{E6B8B87A-6A38-4423-9F72-1F7C14683060}</Project>
+      <Name>BO.Geography</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\BO\Geology\BO.Geology.csproj">
+      <Project>{747AAA60-E384-4769-9121-2D03C28017BA}</Project>
+      <Name>BO.Geology</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ContractorData\ContractorData\Contractors.csproj">
+      <Project>{D6F197EC-F083-47A0-A5AB-E5DC50BA18A0}</Project>
+      <Name>Contractors</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Administration\FW.Administration.csproj">
+      <Project>{6732E7CF-AA4F-433B-B744-5A74A0AB05D6}</Project>
+      <Name>FW.Administration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\FW.AttributeHandler\FW.AttributeHandler.csproj">
+      <Project>{8F19648D-14DF-4957-B0F1-576275A57E32}</Project>
+      <Name>FW.AttributeHandler</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Help\FW.Help.csproj">
+      <Project>{2C8BBBBA-3AAD-4A5D-B799-51A33172DAF6}</Project>
+      <Name>FW.Help %28RWebFramework\FW.Help%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence.Interface\FW.Persistence.Interface.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Units\FW.Units.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{EBE5D200-3F18-4CA9-8D55-2054460E2A72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Layout\Infrastructure.Layout.csproj">
+      <Project>{37A49FE0-0CAA-4646-AD1D-E710D3735E04}</Project>
+      <Name>Infrastructure.Layout</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Module\Infrastructure.Module.csproj">
+      <Project>{4A54387C-1F3F-4D1A-B1A7-AF123376D28E}</Project>
+      <Name>Infrastructure.Module</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Security\Infrastructure.Security.Authorization.Interface\Infrastructure.Security.Authorization.Interface.csproj">
+      <Project>{92DC10E6-DDE9-4892-9798-B57D5FBAA291}</Project>
+      <Name>Infrastructure.Security.Authorization.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Security\Permissions\Infrastructure.Security.Permissions.csproj">
+      <Project>{09DA36BC-B731-4523-A1B6-3656A9EC50E6}</Project>
+      <Name>Infrastructure.Security.Permissions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.SharedUI\Infrastructure.SharedUI.Interface\Infrastructure.SharedUI.Interface.csproj">
+      <Project>{7ECBC23D-A870-490C-B11E-2FB511CCDD67}</Project>
+      <Name>Infrastructure.SharedUI.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit.Interface\Unit.Interface.csproj">
+      <Project>{AE510B70-FC7C-4E6F-9471-E882A0449BF1}</Project>
+      <Name>Unit.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit\Unit.csproj">
+      <Project>{063B9910-73AB-4C07-B709-AE9702595981}</Project>
+      <Name>Unit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\LogDataOnPE\LogData\BO.LogData.csproj">
+      <Project>{57637111-F005-46A8-B129-A579587DFC91}</Project>
+      <Name>BO.LogData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Base\UI.Windows.Base.csproj">
+      <Project>{804A8F3D-6889-4DD1-88B8-1093E51F26AD}</Project>
+      <Name>UI.Windows.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Chart\UI.Windows.Chart.csproj">
+      <Project>{5E2D2B20-6E1D-4E40-BDAB-8897B7B74EB0}</Project>
+      <Name>UI.Windows.Chart</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Controls\UI.Windows.Controls.csproj">
+      <Project>{3B7E7755-B119-4CBD-9C5E-DAFF1CAA2CA6}</Project>
+      <Name>UI.Windows.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData.Interface\WellData.Interface.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData\WellData.csproj">
+      <Project>{D59F479B-7D4D-4163-8FDE-DDA04B518FC2}</Project>
+      <Name>WellData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WirelineModule\Wireline.Interface\Wireline.Interface.csproj">
+      <Project>{5F332D06-BC13-4C73-A76D-AF4AAA9BDD1E}</Project>
+      <Name>Wireline.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WirelineModule\Wireline\Wireline.csproj">
+      <Project>{16730355-FDC3-46FF-B997-F669894B0289}</Project>
+      <Name>Wireline</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FormationPressure.Interface\FormationPressure.Interface.csproj">
+      <Project>{1917CADB-6182-4084-AC2A-DFFDEDF89CFC}</Project>
+      <Name>FormationPressure.Interface</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+    <None Include="UI\Properties\DataSources\RWeb6.BO.FormationPressure.FormationPressureDataCol.datasource" />
+    <None Include="UI\Properties\DataSources\RWeb6.BO.FormationPressure.GraphView.ViewCol.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="UI\GradientConfirmationDialog.resx">
+      <DependentUpon>GradientConfirmationDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\GridFieldChooserDialog.resx">
+      <DependentUpon>GridFieldChooserDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\LabelEditor.resx">
+      <DependentUpon>LabelEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\LabelTitleEditor.resx">
+      <DependentUpon>LabelTitleEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PressureChart.resx">
+      <DependentUpon>PressureChart.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PressureChartDialog.resx">
+      <DependentUpon>PressureChartDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PressureChartLineDialog.resx">
+      <DependentUpon>PressureChartLineDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PressureChartNavigator.resx">
+      <DependentUpon>PressureChartNavigator.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\PressureDataGrid.resx">
+      <DependentUpon>PressureDataGrid.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Properties\licenses.licx" />
+    <EmbeddedResource Include="UI\SeriesPointIcon.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>SeriesPointIcon.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\ViewList.resx">
+      <DependentUpon>ViewList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BO\GraphView\HBM Config\DataRun.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\Font.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\Gradient.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\GradientPoint.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\Line.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\Plot.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\PlotAxisX.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\PlotAxisY.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\PlotSeries.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\Text.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\View.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationFluidSample.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationGasSample.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationHydrocarbonSample.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationPressureData.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationPressureSample.hbm.xml" />
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="UI\PressureSample.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PressureSample.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ChartNavigatorView\ChartNavigatorView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ChartNavigatorView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\PretestDataView\PretestDataView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>PretestDataView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\PropertyListView\PropertyListView.resx">
+      <DependentUpon>PropertyListView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\ViewListView\ViewListView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ViewListView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\chartnavigatoricon.png" />
+    <EmbeddedResource Include="Icons\pretestdataicon.png" />
+    <EmbeddedResource Include="Icons\propertiesicon.png" />
+    <EmbeddedResource Include="Icons\viewlisticon.png" />
+    <Content Include="BO\GraphView\HBM Config\PlotAxis.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\ViewAttribute.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationLWDPressureData.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\FormationWirelinePressureData.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\SampleHydrocarbon.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\SampleType.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\SampleTable.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\SampleGas.hbm.xml" />
+    <EmbeddedResource Include="BO\HBM Config\SampleWaterFiltrateMud_Data.hbm.xml" />
+    <EmbeddedResource Include="BO\GraphView\HBM Config\ViewCurve.hbm.xml" />
+    <Content Include="UI\Resources\Circle.bmp" />
+    <Content Include="UI\Resources\Cross.bmp" />
+    <Content Include="UI\Resources\DiagonalCross.bmp" />
+    <Content Include="UI\Resources\Diamond.bmp" />
+    <Content Include="UI\Resources\DownTriangle.bmp" />
+    <Content Include="UI\Resources\LeftTriangle.bmp" />
+    <Content Include="UI\Resources\LockIcon.png" />
+    <Content Include="UI\Resources\Nothing.bmp" />
+    <Content Include="UI\Resources\PolishedSphere.bmp" />
+    <Content Include="UI\Resources\RedArrow.png" />
+    <Content Include="UI\Resources\RightTriangle.bmp" />
+    <Content Include="UI\Resources\SmallDot.bmp" />
+    <Content Include="UI\Resources\Sphere.bmp" />
+    <Content Include="UI\Resources\Square.bmp" />
+    <Content Include="UI\Resources\Star.bmp" />
+    <Content Include="UI\Resources\Triangle.bmp" />
+    <Content Include="UI\Resources\UnlockIcon.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>call "$(SolutionDir)lib\TortoiseSVN\replaceversion.bat" "$(SolutionDir)lib\TortoiseSVN\" "$(ProjectDir)\"</PreBuildEvent>
+  </PropertyGroup>
+</Project>

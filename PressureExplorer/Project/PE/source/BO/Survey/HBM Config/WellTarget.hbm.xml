@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+    <class name="RWeb6.BO.Survey.WellTarget, RWeb6.BO.Survey" table="Well_Targets_Table" dynamic-update="false">
+      <id name="ID" column="WTAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+        <generator class="guid"/>
+      </id>
+      <many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="HoleID" cascade="none" not-null="false" />
+      <property name="Type" column="Type" type="String"  length="1"/>
+      <property name="Target_Name" column="Target_Name" type="String"  length="25" />
+      <property name="Tolerance" column="Tolerance" type="String"  length="50"  />
+      <property name="Seismic_Reference" column="Seismic_Reference" type="String" length="50" />
+      <property name="Angle" column="Angle" type="Double" length="8" />
+      <property name="GeometryTypeCode" column="GeometryTypeCode" type="Int32"/>
+      <property name="Seq" column="Seq" type="Int32"/>
+      <component name="Target_tvd" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Target_tvd" />
+      </component>
+      <component name="Easting" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Easting" />
+      </component>
+      <component name="Northing" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Northing" />
+      </component>
+      <component name="Intersect_Easting" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Intersect_Easting" />
+      </component>
+      <component name="Intersect_Northing" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Intersect_Northing" />
+      </component>
+      <component name="Target_md" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Target_md" />
+      </component>
+      <component name="Latitude" class="RWeb6.BO.Geography.Latitude, RWeb6.BO.Geography">
+        <property name="Degree" column="Lat_Deg" />
+        <property name="Minute" column="Lat_Min" />
+        <property name="Second" column="Lat_Sec" />
+      </component>
+      <component name="Longitude" class="RWeb6.BO.Geography.Longitude, RWeb6.BO.Geography">
+        <property name="Degree" column="Long_Deg" />
+        <property name="Minute" column="Long_Min" />
+        <property name="Second" column="Long_Sec" />
+      </component>
+
+      <!--<component name="Lat_deg" class="RWeb6.FW.Units.QtyPlaneAngle, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Lat_deg" />
+      </component>
+      <component name="Long_Deg" class="RWeb6.FW.Units.QtyPlaneAngle, RWeb6.FW.Units">
+        <property name="SIValue" type="Double" column="Long_Deg" />
+      </component>
+      <property name="Lat_Sec" column="Lat_Sec" type="Double" length="8" />
+      <property name="Long_Sec" column="Long_Sec" type="Double" length="8" />
+      <property name="Lat_Min" column="Lat_Min" type="Int32"/>
+      <property name="Long_Min" column="Long_Min" type="Int32"/>-->
+    </class>
+</hibernate-mapping>

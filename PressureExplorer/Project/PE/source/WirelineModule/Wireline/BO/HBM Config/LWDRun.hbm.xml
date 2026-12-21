@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.Wireline.LWDRun, RWeb6.Wireline" table="LWD_HEADER" dynamic-update="false">
+    <id name="ID" column="LWDHeader_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+
+    <many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="Hole_ID" cascade="none" />
+    <!--<many-to-one name="LWDMud" class="RWeb6.BO.Wireline.LWDMud, RWeb6.Wireline" column="MudData_ID" cascade="none" />-->
+
+    <property name="WellID" column="Well_ID" type="Guid" />
+    <property name="ServiceDate" column="ServiceDate" type="DateTime" />
+    <property name="RunNo" column="RunNo" type="Int32"/>
+    <property name="SCRunNo" column="SCRunNo"/>
+    <property name="ToolStringDesc" column="ToolString_Desc"/>
+    <property name="Engineers" column="Engineers"/>
+    <property name="Comments" column="Comments"/>
+    <property name="Witnesses" column="Witnesses"/>
+
+    <component name="MaxCircBHT" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="MaxCircBHT" />
+    </component>
+    <component name="LWDCsgShoe" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="LWDCsgShoe" />
+    </component>
+    <component name="LWDpipTag" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="LWDpipTag" />
+    </component>
+
+    <bag name="LWDTool" cascade="delete" lazy="true" inverse="true">
+      <key column="LWDHeader_ID" />
+      <one-to-many class="RWeb6.BO.Wireline.LWDTool, RWeb6.Wireline" />
+    </bag>
+
+    
+  </class >
+</hibernate-mapping >

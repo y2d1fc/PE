@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0" namespace="RWeb6.BO.Survey" assembly="RWeb6.BO.Survey">
+	<class name="SurveyData" table="Dir_Survey_Station">
+		<id name="ID" column="Station_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+  	<many-to-one name="Survey" class="RWeb6.BO.Survey.Survey, RWeb6.BO.Survey" column="Dir_Survey_ID" not-null="true" />
+		<property name="Sequence" column="Station_Seq" type="Int32"/>
+		<property name="StationNo" column="Station_No"/>
+		<component name="SurveyDepth" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Survey_Depth" />
+      <!--<property name="SIValue" column="Survey_Depth" />-->
+		</component>
+		<component name="Inclination" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Inclination" />
+		</component>
+		<component name="Azimuth" class="RWeb6.FW.Units.QtyAngle, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Azimuth" />
+		</component>
+		<component name="DepthTVDRT" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="TVDRT" />
+		</component>
+		<component name="DepthTVDSS" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="TVDSS" />
+		</component>
+		<component name="LocalX" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Local_X" />
+		</component>
+		<component name="LocalY" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Local_Y" />
+		</component>
+		<property name="Easting" column="UTM_X" />
+		<property name="Northing" column="UTM_Y" />
+		<component name="Latitude" class="RWeb6.BO.Geography.Latitude, RWeb6.BO.Geography">
+			<property name="Degree" column="Lat_Deg" />
+			<property name="Minute" column="Lat_Min" />
+			<property name="Second" column="Lat_Sec" />
+		</component>
+		<component name="Longitude" class="RWeb6.BO.Geography.Longitude, RWeb6.BO.Geography">
+			<property name="Degree" column="Long_Deg" />
+			<property name="Minute" column="Long_Min" />
+			<property name="Second" column="Long_Sec" />
+		</component>
+
+		<component name="BuildRate" class="RWeb6.BO.Survey.Units.QtyCurvature, RWeb6.BO.Survey">
+			<property name="SIValue" type="Double" column="Build_Rate" />	
+		</component>
+		<component name="WalkRate" class="RWeb6.BO.Survey.Units.QtyCurvature, RWeb6.BO.Survey">
+			<property name="SIValue" type="Double" column="Walk_Rate" />
+		</component>
+		<component name="Dls" class="RWeb6.BO.Survey.Units.QtyCurvature, RWeb6.BO.Survey">
+			<property name="SIValue" type="Double" column="DLS"/>
+		</component>
+		
+		
+		<component name="VerticalSection" class="RWeb6.FW.Units.QtyLength, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Vert_Section" />
+		</component>
+
+		<property name="SurveyEntryType" column="Survey_Entry_Type"/>
+		<property name="SurveyPointType" column="Survey_Point_Type_ID"/>
+		<property name="Comments" column="Comments" />
+
+		<many-to-one name="SurveyType" class="SurveyType" column="Survey_Type_ID" cascade="none" not-null="false" />
+
+		<property name="IsCalculated" column="Calculated" type="Boolean"/>
+
+
+	</class>
+</hibernate-mapping>

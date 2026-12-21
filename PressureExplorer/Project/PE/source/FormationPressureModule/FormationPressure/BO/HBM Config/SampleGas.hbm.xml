@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.SampleGas, RWeb6.FormationPressure" table="tblWLGSamples" dynamic-update="false">
+    <id name="ID" column="GSAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="SampleTable" class="RWeb6.BO.FormationPressure.SampleTable, RWeb6.FormationPressure" column="WSAuto" cascade="none" not-null="false" />
+    <!--<many-to-one name="SampleTypeDropDown" class="RWeb6.BO.FormationPressure.SampleType, RWeb6.FormationPressure" column="Sample_type" cascade="none" not-null="false" />-->
+    <property name="SampleType" column="Sample_type" />
+    <property name="SampleNo" column="SampleNo" />
+    <component name="Volume" class="RWeb6.FW.Units.QtyVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="vol" />
+    </component>
+    <component name="Density" class="RWeb6.FW.Units.QtyDensity, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="density" />
+    </component>
+    <component name="C1" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="c1" />
+    </component>
+    <component name="C2" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="c2" />
+    </component>
+    <component name="C3" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="c3" />
+    </component>
+    <component name="iC4" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="ic4" />
+    </component>
+    <component name="nC4" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="nc4" />
+    </component>
+    <component name="iC5" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="ic5" />
+    </component>
+    <component name="nC5" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="nc5" />
+    </component>
+    <component name="C6" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="c6plus" />
+    </component>
+    <component name="CO2" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="co2" />
+    </component>
+    <component name="H2S" class="RWeb6.FW.Units.QtyVolumePerVolume, RWeb6.FW.Units">
+      <property name="SIValue" type="Double" column="h2s" />
+    </component>
+    <property name="Comments" column="comments" />
+  </class>
+</hibernate-mapping>

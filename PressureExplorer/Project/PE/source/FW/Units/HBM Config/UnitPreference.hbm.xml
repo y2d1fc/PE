@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.FW.Units.UnitPreference, RWeb6.FW.Units" table="tbl_Unit_Conversions" dynamic-update="false">
+    <composite-id>
+		<key-property column="TableName" name="TableName"/>
+		<key-property column="FieldName" name="FieldName"/>
+    </composite-id>
+    <many-to-one name="InternalUnit" class="RWeb6.FW.Units.Unit, RWeb6.FW.Units" column="InternalUnits_Id"/>
+    <many-to-one name="MetricUnit" class="RWeb6.FW.Units.Unit, RWeb6.FW.Units" column="MetricUnits_Id"/>
+    <many-to-one name="ImperialUnit" class="RWeb6.FW.Units.Unit, RWeb6.FW.Units" column="ImperialUnits_Id"/>
+    <many-to-one name="ApiUnit" class="RWeb6.FW.Units.Unit, RWeb6.FW.Units" column="API_Units_Id"/>
+    <many-to-one name="CustomUnit" class="RWeb6.FW.Units.Unit, RWeb6.FW.Units" column="CustomUnits_Id"/>
+    <many-to-one name="UnitCategory" class="RWeb6.FW.Units.UnitCategory, RWeb6.FW.Units" column="Unit_Cat_Id"/>    
+  </class>
+</hibernate-mapping>

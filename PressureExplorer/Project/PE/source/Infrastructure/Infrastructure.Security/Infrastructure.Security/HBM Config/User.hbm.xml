@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb.Infrastructure.Security.RWeb6Security.RWeb5User, RWeb6.Infrastructure.Security" table="tblSecurity_User" dynamic-update="false">
+		<id name="ID" column="Sec_User" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<property name="SecurityType" column="Sec_Type"/>
+		<property name="DateCreated" column="Sec_DateCreated" type="DateTime"/>
+		<property name="UserName" column="Sec_UserName"/>
+		<property name="Level" column="Sec_Level"/>
+		<property name="encryptedPassword" access="field" column="Sec_Password"/>
+		<property name="Remarks" column="Sec_Remarks"/>
+		<property name="userAccess" column="sec_Access" access="field"/>
+		<property name="checkSum" column="sec_RowCheckSum" access="field"/>
+		<property name="activeDirectoryUsers" column="sec_ADUsers" access="field"/>
+	</class>
+</hibernate-mapping>

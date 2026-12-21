@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Wireline.WirelineEventCode, RWeb6.Wireline" table="Wireline_Event_Codes" dynamic-update="false">
+		<id name="ID" column="WEAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+		  <generator class="guid"/>
+		</id>
+		<many-to-one name="WirelineLogCode" class="RWeb6.BO.Wireline.WirelineLogCode, RWeb6.Wireline" column="LCAuto" cascade="none" not-null="false"/>
+		<property name="Sequence" column="Seq"/>
+		<property name="EventDescription" column="Event_Description"/>
+	</class>
+</hibernate-mapping>
+	

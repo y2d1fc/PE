@@ -1,0 +1,268 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5124ED57-22DD-4312-AF95-A0ACA2B85091}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RWeb6.Geology</RootNamespace>
+    <AssemblyName>RWeb6.Geology</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>PressureExplorerKey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\output\Infrastructure\Shell\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics2.Excel.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Shared.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.Misc.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinDataSource.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinEditors.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.ExcelExport.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinGrid.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.UltraWinTabbedMdi.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics2.Win.UltraWinToolbars.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" />
+    <Reference Include="Infragistics2.Win.v7.3, Version=7.3.20073.38, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="log4net, Version=1.2.9.0, Culture=neutral, PublicKeyToken=b32731d11ce58905">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nhibernate\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.CompositeUI.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(SolutionDir)\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Constants\ViewNames.cs" />
+    <Compile Include="Module.cs" />
+    <Compile Include="ModuleController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Constants\CommandNames.cs" />
+    <Compile Include="Constants\EventTopicNames.cs" />
+    <Compile Include="Constants\UIExtensionSiteNames.cs" />
+    <Compile Include="Constants\WorkspaceNames.cs" />
+    <Compile Include="Views\BasinView\BasinView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\BasinView\BasinView.Designer.cs">
+      <DependentUpon>BasinView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\BasinView\BasinView.GeneratedCode.cs">
+      <DependentUpon>BasinView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\BasinView\BasinViewPresenter.cs" />
+    <Compile Include="Views\BasinView\BasinViewPresenter.GeneratedCode.cs">
+      <DependentUpon>BasinViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\BasinView\IBasinView.cs" />
+    <Compile Include="Views\FormationGridView\FormationGridView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationGridView\FormationGridView.Designer.cs">
+      <DependentUpon>FormationGridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationGridView\FormationGridView.GeneratedCode.cs">
+      <DependentUpon>FormationGridView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationGridView\FormationGridViewPresenter.cs" />
+    <Compile Include="Views\FormationGridView\FormationGridViewPresenter.GeneratedCode.cs">
+      <DependentUpon>FormationGridViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationGridView\IFormationGridView.cs" />
+    <Compile Include="Views\FormationTopsGridView\FormationTopsGridView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationTopsGridView\FormationTopsGridView.Designer.cs">
+      <DependentUpon>FormationTopsGridView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationTopsGridView\FormationTopsGridView.GeneratedCode.cs">
+      <DependentUpon>FormationTopsGridView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationTopsGridView\FormationTopsGridViewPresenter.cs" />
+    <Compile Include="Views\FormationTopsGridView\FormationTopsGridViewPresenter.GeneratedCode.cs">
+      <DependentUpon>FormationTopsGridViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationTopsGridView\IFormationTopsGridView.cs" />
+    <Compile Include="Views\FormationTopsView\FormationTopsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationTopsView\FormationTopsView.Designer.cs">
+      <DependentUpon>FormationTopsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationTopsView\FormationTopsView.GeneratedCode.cs">
+      <DependentUpon>FormationTopsView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationTopsView\FormationTopsViewPresenter.cs" />
+    <Compile Include="Views\FormationTopsView\FormationTopsViewPresenter.GeneratedCode.cs">
+      <DependentUpon>FormationTopsViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationTopsView\IFormationTopsView.cs" />
+    <Compile Include="Views\FormationView\FormationView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationView\FormationView.Designer.cs">
+      <DependentUpon>FormationView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationView\FormationView.GeneratedCode.cs">
+      <DependentUpon>FormationView.cs</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\FormationView\FormationViewPresenter.cs" />
+    <Compile Include="Views\FormationView\FormationViewPresenter.GeneratedCode.cs">
+      <DependentUpon>FormationViewPresenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormationView\IFormationView.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SolutionDir)\Source\Infrastructure\Infrastructure.Interface\Infrastructure.Interface.csproj">
+      <Project>{ebe5d200-3f18-4ca9-8d55-2054460e2a72}</Project>
+      <Name>Infrastructure.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\BO\Geography\BO.Geography.csproj">
+      <Project>{E6B8B87A-6A38-4423-9F72-1F7C14683060}</Project>
+      <Name>BO.Geography</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\BO\Geology\BO.Geology.csproj">
+      <Project>{747AAA60-E384-4769-9121-2D03C28017BA}</Project>
+      <Name>BO.Geology</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Administration\FW.Administration.csproj">
+      <Project>{6732E7CF-AA4F-433B-B744-5A74A0AB05D6}</Project>
+      <Name>FW.Administration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\FW.AttributeHandler\FW.AttributeHandler.csproj">
+      <Project>{8F19648D-14DF-4957-B0F1-576275A57E32}</Project>
+      <Name>FW.AttributeHandler</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Help\FW.Help.csproj">
+      <Project>{2C8BBBBA-3AAD-4A5D-B799-51A33172DAF6}</Project>
+      <Name>FW.Help %28RWebFramework\FW.Help%29</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence.Interface\FW.Persistence.Interface.csproj">
+      <Project>{224A9CC1-2C92-48DC-8109-FF52459C2334}</Project>
+      <Name>FW.Persistence.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Persistence\FW.Persistence.csproj">
+      <Project>{3D89B37D-B845-45DF-B040-A2BF68757C09}</Project>
+      <Name>FW.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FW\Units\FW.Units.csproj">
+      <Project>{70D71A73-4E4F-4E3E-B46D-7646B0A3FF1A}</Project>
+      <Name>FW.Units</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\GeographyModule\GeographyModule\Geography.csproj">
+      <Project>{476F66A0-91A9-4F31-B6B3-92C694209272}</Project>
+      <Name>Geography</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.Layout\Infrastructure.Layout.csproj">
+      <Project>{37A49FE0-0CAA-4646-AD1D-E710D3735E04}</Project>
+      <Name>Infrastructure.Layout</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.SharedUI\Infrastructure.SharedUI.Interface\Infrastructure.SharedUI.Interface.csproj">
+      <Project>{7ECBC23D-A870-490C-B11E-2FB511CCDD67}</Project>
+      <Name>Infrastructure.SharedUI.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure.SharedUI\Infrastructure.SharedUI\Infrastructure.SharedUI.csproj">
+      <Project>{67E9CE58-A696-40AA-AC16-F8297663F93C}</Project>
+      <Name>Infrastructure.SharedUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit.Interface\Unit.Interface.csproj">
+      <Project>{AE510B70-FC7C-4E6F-9471-E882A0449BF1}</Project>
+      <Name>Unit.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Infrastructure\Unit\Unit.csproj">
+      <Project>{063B9910-73AB-4C07-B709-AE9702595981}</Project>
+      <Name>Unit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\Controls\UI.Windows.Controls.csproj">
+      <Project>{3B7E7755-B119-4CBD-9C5E-DAFF1CAA2CA6}</Project>
+      <Name>UI.Windows.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\UI\Windows\PropertyGridEx\PropertyGridEx.csproj">
+      <Project>{12690B2D-B24B-4A33-BBC5-CA5F85BB3BC0}</Project>
+      <Name>PropertyGridEx</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\WellDataModule\WellData.Interface\WellData.Interface.csproj">
+      <Project>{D5EF64B2-B1BA-4425-BE40-0E31B0F4907A}</Project>
+      <Name>WellData.Interface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Geology.Interface\Geology.Interface.csproj">
+      <Project>{31D2B087-5433-426D-876E-87820208B066}</Project>
+      <Name>Geology.Interface</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Views\FormationGridView\FormationGridView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FormationGridView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormationTopsGridView\FormationTopsGridView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FormationTopsGridView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormationTopsView\FormationTopsView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FormationTopsView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormationView\FormationView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FormationView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Views\BasinView\BasinView.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>BasinView.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PressureExplorerKey.snk" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+</Project>

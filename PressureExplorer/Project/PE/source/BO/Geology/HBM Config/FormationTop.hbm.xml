@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Geology.FormationTop, RWeb6.BO.Geology" table="Well_Formation_Tops_Table" dynamic-update="false">
+		<id name="ID" column="FTAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<many-to-one name="SideTrack" class="RWeb6.BO.WellData.SideTrack, RWeb6.WellData" column="HoleId" cascade="none" />
+		<many-to-one name="UserSet" class="RWeb6.BO.Geology.UserSet, RWeb6.BO.Geology" column="UserSetID" cascade="none" />
+    <!--<many-to-one name="Basin" class="RWeb6.BO.Geography.Basin, RWeb6.Geography" column="BasinID" not-null="false" cascade="none" />-->
+		<property name="Sequence" column="Seq" />
+    <!--
+		<many-to-one name="Basin" class="RWeb6.BO.Geography.Basin, RWeb6.BO.Geography" column="BasinID" not-null="false" cascade="none" />
+    -->
+    <property name="BasinID" column="BasinID" />
+		<property name="FormationAge" column="FmAge" />
+		<component name="TWT" class="RWeb6.FW.Units.QtyElapsedTime, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="TWT" />		
+		</component>
+		<property name="SeismicEvent" column="SeismicEvent" />
+    <!-- TODO: fix this problem and restore this mapping
+		<many-to-one name="Formation" class="RWeb6.BO.Geology.Formation, RWeb6.BO.Geology" cascade="none" insert="false" update="false" not-null="false">			
+			<column name="FormationID" />
+      <column name="BasinID" />      
+		</many-to-one>
+    -->
+    <property name="FormationID" column="FormationID" />
+		<component name="DepthPrognosisMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Depth_Prognosis_MD" />		
+		</component>
+		<component name="DepthPrognosisTVD" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Depth_Prognosis_TVD" />		
+		</component>
+		<component name="ActualPrognosisMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="Actual_Prognosis_MD" />		
+		</component>
+		<component name="ActualPrognosisTVD" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Actual_Prognosis_TVD" />		
+		</component>
+		<component name="ThicknessTVT" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="ThicknessTVT" />		
+		</component>
+		<component name="ThicknessMD" class="RWeb6.FW.Units.QtyMDepth, RWeb6.FW.Units">
+			<property name="DepthRKB" type="Double" column="ThicknessMD" />		
+		</component>
+		<property name="PicksBasedOn" column="Picks_Based_On" />
+		<property name="Comments" column="Comments" type="StringClob" />
+		<property name="ShowFormationLabel" column="ShowFormationLabel" />
+		<property name="ShowDepthLine" column="ShowDepthLine" />
+	</class>
+</hibernate-mapping>

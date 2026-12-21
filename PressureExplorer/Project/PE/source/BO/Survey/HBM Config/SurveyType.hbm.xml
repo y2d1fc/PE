@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0" namespace="RWeb6.BO.Survey" assembly="RWeb6.BO.Survey">
+	<class name="SurveyType" table="LU_Srvy_Types">
+		<id name="ID" column="Survey_Type_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<property name="Name" column="Survey_Type"/>
+		<property name="Description" column="Survey_Type_Desc"/>
+		<property name="IsSinglePoint" column="SinglePoint" type="Boolean"/>
+		
+	</class>
+</hibernate-mapping>

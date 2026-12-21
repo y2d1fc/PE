@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+  <class name="RWeb6.BO.FormationPressure.FormationGasSample, RWeb6.FormationPressure" table="tblWLGSamples" dynamic-update="false">
+    <id name="ID" column="GSAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+      <generator class="guid"/>
+    </id>
+    <many-to-one name="FormationPressureSample" class="RWeb6.BO.FormationPressure.FormationPressureSample, RWeb6.FormationPressure" column="WSAuto" cascade="none" not-null="false" />
+  </class>
+</hibernate-mapping>

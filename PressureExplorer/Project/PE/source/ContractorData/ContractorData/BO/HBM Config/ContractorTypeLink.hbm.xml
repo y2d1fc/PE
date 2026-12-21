@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Contractors.ContractorTypeLink, RWeb6.Contractors" table="LU_ContractorTypeLink" dynamic-update="false">
+		<id name="ID" column="ContractorTypeLinkID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+        <many-to-one name="Contractor" class="RWeb6.BO.Contractors.Contractor, RWeb6.Contractors" column="ContractorID" cascade="none" />
+        <many-to-one name="ContractorType" class="RWeb6.BO.Contractors.ContractorType, RWeb6.Contractors" column="ContractorTypeID" cascade="none" />
+	</class>
+</hibernate-mapping>

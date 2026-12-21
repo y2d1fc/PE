@@ -1,0 +1,162 @@
+<SolutionProfile xmlns="http://schemas.microsoft.com/pag/cab-profile/2.0">
+  <Section Name="Infrastructure">
+    <Modules>
+      <ModuleInfo AssemblyFile="Infrastructure.Library, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Services">
+    <Modules>
+      <ModuleInfo AssemblyFile="Infrastructure.Module, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Layout">
+    <Dependencies >
+      <Dependency Name="Infrastructure"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="Infrastructure.PressureExplorerLayout, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Security" >
+    <Dependencies >
+      <Dependency Name="Services"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.Infrastructure.Security, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="Infrastructure.Security.Permissions, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="Infrastructure.SharedUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Persistence" >
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.FW.Persistence, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="OnlineHelpServiceModule" >
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules >
+      <ModuleInfo AssemblyFile="FW.Help, Version=6.0.0.68, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="LicenseModule">
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.FW.Administration, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="RWeb6.FW.License, Version=1.2.0.97, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="RWeb6.FW.License.Interface, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="AutoUpdate" >
+    <Modules >
+      <ModuleInfo AssemblyFile="AutoUpdate, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+    </Modules>
+  </Section>
+  <Section Name="Login" >
+    <Dependencies>
+      <Dependency Name="Services"/>
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules >
+      <ModuleInfo AssemblyFile="RWeb6.Login, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="UnitModule">
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.FW.Units, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="Unit, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Importer" >
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules >
+      <ModuleInfo AssemblyFile="Importer, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="FormationPressureModule">
+    <Dependencies>
+      <Dependency Name="Services"/>
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.FormationPressure, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null"/>
+    </Modules>
+  </Section>
+  <Section Name="WirelineModule">
+    <Dependencies>
+      <Dependency Name="Services"/>
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.Wireline, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"/>
+    </Modules>
+  </Section>
+  <Section Name="PressureExplorerModule">
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+      <Dependency Name="Login"/>
+      <Dependency Name="Layout"/>
+      <Dependency Name="UnitModule"/>
+      <Dependency Name="Importer"/>
+      <Dependency Name="OnlineHelpServiceModule"/>
+      <Dependency Name="WirelineModule"/>
+      <Dependency Name="FormationPressureModule"/>
+      <Dependency Name="Persistence"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="PressureExplorer, Version=6.0.0.68, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="PressureExplorer.Mobility, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="LogDataModule" >
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+      <Dependency Name="PressureExplorerModule"/>
+    </Dependencies>
+    <Modules >
+      <ModuleInfo AssemblyFile="RWeb6.FW.Templates, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="RWeb6.BO.LogData, Version=6.0.0.65, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="LogDataOnPE, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="ContractorsModule">
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.Contractors, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="RWeb6.Contractors.Interface, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="WellDataModule">
+    <Dependencies>
+      <Dependency Name="Services" />
+      <Dependency Name="Security"/>
+    </Dependencies>
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.WellData, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+      <ModuleInfo AssemblyFile="RWeb6.WellData.Interface, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Geography">
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.BO.Geography, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+  <Section Name="Geology">
+    <Modules>
+      <ModuleInfo AssemblyFile="RWeb6.BO.Geology, Version=6.0.0.48, Culture=neutral, PublicKeyToken=null" />
+    </Modules>
+  </Section>
+</SolutionProfile>

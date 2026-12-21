@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.Wireline.WirelineMud, RWeb6.Wireline" table="Wireline_Mud_Table" dynamic-update="false">
+		<id name="ID" column="WMAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<many-to-one name="WirelineSuite" class="RWeb6.BO.Wireline.WirelineSuite, RWeb6.Wireline" column="WHAuto" cascade="none" not-null="false" />
+		<property name="MudCheckedDate" column="Date_Mud_Check" type="DateTime" />
+		<property name="MudType" column="Mud_Type" />
+		<property name="MudName" column="Mud_Name" />
+		<component name="MudViscosity" class="RWeb6.FW.Units.QtyMudViscosity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Viscosity" />		
+		</component>
+		<component name="MudWeight" class="RWeb6.FW.Units.QtyMassPerVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Weight" />		
+		</component>
+		<component name="MudFluidLoss" class="RWeb6.FW.Units.QtyMudViscosity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Fluid_Loss" />		
+		</component>
+		<property name="MudPH" column="Mud_pH" />
+		<component name="MudPlasticViscosity" class="RWeb6.FW.Units.QtyViscosity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_PV" />		
+		</component>
+		<property name="MudYieldPoint" column="Mud_YP" />
+		<component name="MudSolidPercentage" class="RWeb6.FW.Units.QtyPercentage, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Solids_pc" />		
+		</component>
+		<component name="MudKClPercentage" class="RWeb6.FW.Units.QtyPercentage, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_KCl_pc" />		
+		</component>
+		<component name="MudSalinity" class="RWeb6.FW.Units.QtyPPM, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Salinity" />		
+		</component>
+		<component name="MudChlorides" class="RWeb6.FW.Units.QtyMassPerVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Chlorides" />		
+		</component>
+		<component name="MudNaClEquivalent" class="RWeb6.FW.Units.QtyPercentage, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_NaCl_Eqv" />		
+		</component>
+		<component name="MudBaritePercentage" class="RWeb6.FW.Units.QtyPercentage, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Mud_Barite_pc" />		
+		</component>
+		<property name="EstimatedRmf" column="Estimated_Rmf" />
+		<component name="ElectricalStability" class="RWeb6.FW.Units.QtyVoltage, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Electrical_Stability" />		
+		</component>
+		<property name="EsterWaterRatio" column="Ester_Water_Ratio" />
+		<component name="WaterPhaseSalinity" class="RWeb6.FW.Units.QtyMassPerVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="WP_Salinity" />		
+		</component>
+		<component name="WaterPhaseCaCl2" class="RWeb6.FW.Units.QtyMassPerVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="WP_CaCL2" />		
+		</component>
+		<property name="TracerName" column="TracerName" />
+		<component name="TracerValue" class="RWeb6.FW.Units.QtyMassPerVolume, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="TracerValue" />		
+		</component>
+		<component name="HotMudWeight" class="RWeb6.FW.Units.QtyDensity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Hot_Mud_Weight" />		
+		</component>
+		<property name="SampleOrigin" column="Sample_From" />
+		<property name="CirculationStopped" column="Date_Time_Circ_Stopped" type="DateTime" />
+		<component name="CirculationTime" class="RWeb6.FW.Units.QtyElapsedTime, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Circ_Time" />		
+		</component>
+		<component name="MudResistivity" class="RWeb6.FW.Units.QtyResistivity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rm" />		
+		</component>
+		<component name="MudFiltrateResistivity" class="RWeb6.FW.Units.QtyResistivity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rmf" />		
+		</component>
+		<component name="MudCakeResistivity" class="RWeb6.FW.Units.QtyResistivity, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rmc" />		
+		</component>
+		<component name="MudTemperature" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rm_Temp" />		
+		</component>
+		<component name="MudFiltrateTemperature" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rmf_Temp" />		
+		</component>
+		<component name="MudCakeTemperature" class="RWeb6.FW.Units.QtyTemperature, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="Rmc_Temp" />		
+		</component>
+		<property name="Comments" column="Comments" />
+	</class>
+</hibernate-mapping>

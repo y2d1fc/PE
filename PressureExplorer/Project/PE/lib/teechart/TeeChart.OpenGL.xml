@@ -1,0 +1,621 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TeeChart.OpenGL</name>
+    </assembly>
+    <members>
+        <member name="T:Steema.TeeChart.Drawing.GL.Imports">
+            <summary>
+            Access Windows libraries via external declarations 
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.Imports.SIZE">
+            <summary>
+            Support structure for GetTextExtentPoint32
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.TeeTexture">
+            <summary>
+            Rendering texture
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.TeeTexture.Bits">
+            <summary>
+            Pixel data
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.TeeTexture.Bitmap">
+            <summary>
+            Texture Bitmap
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.TeeTexture.GLTexture">
+            <summary>
+            Name of a texture
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.GLFontCache">
+            <summary>
+            OpenGL Font list
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Offset">
+            <summary>
+            Stored Offset for Font
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Name">
+            <summary>
+            Font Name
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Weight">
+            <summary>
+            Font Weight
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Bold">
+            <summary>
+            Font Bold (true if Bold)
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Italic">
+            <summary>
+            Font Italic (true if Italic)
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Underline">
+            <summary>
+            Font Underline (true if Underline)
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Strikeout">
+            <summary>
+            Font Strikeout (true if Strikeout)
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GLFontCache.Font">
+            <summary>
+            Font
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.GLLightSource">
+            <summary>
+            Access to OpenGL lighting
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GLLightSource.#ctor(Steema.TeeChart.Drawing.GL.TeeOpenGL)">
+            <summary>
+            Constructor, associate Lights to TeeOpenGL component
+            </summary>
+            <param name="aOwner"></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GLLightSource.GLColor">
+            <summary>
+            RGB Color Array with A Alpha value
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLLightSource.FixedPosition">
+            <summary>
+            Fix lighting position. When true the Light doesn't move with the rotated Chart.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLLightSource.Position">
+            <summary>
+            3 dimensional light location.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLLightSource.Color">
+            <summary>
+            Light Color
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLLightSource.Visible">
+            <summary>
+            Light visible
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.GLPosition">
+            <summary>
+            Light position
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GLPosition.#ctor(Steema.TeeChart.Drawing.GL.TeeOpenGL)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="o">TeeOpenGL Component</param>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLPosition.Owner">
+            <summary>
+            TeeOpenGL instance on which to action the GLPosition
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLPosition.X">
+            <summary>
+            X location
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLPosition.Y">
+            <summary>
+            Y location
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GLPosition.Z">
+            <summary>
+            Z location
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.TeeOpenGL">
+             <summary>
+             OpenGL environment housing class
+             The TeeOpenGL component is placeable to set a Chart to OpenGL rendering. 
+             TeeOpenGL provides access to the OpenGL Canvas and Light sources.
+             </summary>
+            <example><code>
+            private void Form1_Load(object sender, System.EventArgs e)
+            {
+               teeOpenGL1.Active = true;
+               teeOpenGL1.AmbientLight = 8;
+               teeOpenGL1.Chart = tChart1;
+            }
+             
+            private void numericUpDown2_ValueChanged(object sender, System.EventArgs e)
+            {
+              teeOpenGL1.Light0.Position.X=(int)numericUpDown2.Value;
+              teeOpenGL1.Light1.Position.X=teeOpenGL1.Light0.Position.X*-10;
+            }</code></example>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.TeeOpenGL.#ctor">
+            <summary>
+            Constructor Setup OpenGL environment
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.TeeOpenGL.#ctor(Steema.TeeChart.TChart)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="tc"><see cref="T:Steema.TeeChart.TChart"/></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.TeeOpenGL.#ctor(Steema.TeeChart.Chart)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="c"><see cref="T:Steema.TeeChart.Chart"/></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.TeeOpenGL.Activate">
+            <summary>
+            Use Activate to set the Chart to OpenGL.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.TeeOpenGL.SetChart(Steema.TeeChart.Chart)">
+            <summary>
+            Set the Chart to which to associate the TeeOpenGL component. 
+            </summary>
+            <param name="c"><seealso cref="T:Steema.TeeChart.Chart"/></param>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Active">
+            <summary>
+            Setting Active to true enable OpenGL for the Chart.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Chart">
+            <summary>
+            Selects TChart to which the TOpenGL Component is linked.
+            <seealso cref="T:Steema.TeeChart.TChart"/>
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.WebChart">
+            <summary>
+            Selects WebChart to which the TOpenGL Component is linked.
+            <seealso cref="T:Steema.TeeChart.Web.WebChart"/>
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.DrawStyle">
+            <summary>
+            Sets the OpenGL PolygonMode for rendering as, for example, POINT, LINE, or FILL.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.ShadeQuality">
+            <summary>
+            The OpenGL ShadingModel. 
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Shininess">
+            <summary>
+            Sets the brilliance of the shininess on a rendered surface. Values 0 to 1.
+            0 for highest shininess, 1 for lowest.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.FontOutlines">
+            <summary>
+            When true renders Fonts as outlines only, no fill.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.FontExtrusion">
+            <summary>
+            The Font Z Depth applied to Font characters.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.AmbientLight">
+            <summary>
+            Default 8.
+            The percentage ( from 0 to 100 ) of ambient light. Default 8.
+            Ambient light is a global light that comes from all directions.
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Light0">
+            <summary>
+            First Light source
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Light1">
+            <summary>
+            Second  Light source
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.TeeOpenGL.Light2">
+            <summary>
+            Third  Light source
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.GraphicsGL">
+            <summary>
+            Summary description for CanvasOpenGL.
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GraphicsGL.fontExtrusion">
+            <summary>
+            Font Depth value.
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GraphicsGL.fontCache">
+            <summary>
+            Storage Array for Fonts
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.GraphicsGL.FontOutlines">
+            <summary>
+            Sets Font Outline visibility
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.#ctor(Steema.TeeChart.Chart,Steema.TeeChart.Drawing.GL.TeeOpenGL)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="c"><see cref="T:Steema.TeeChart.Chart"/></param>
+            <param name="tgl"><see cref="T:Steema.TeeChart.Drawing.GL.TeeOpenGL"/></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.ShowImage(System.Drawing.Graphics)">
+            <summary>
+            Render Image to screen
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.InitWindow(System.Drawing.Graphics,Steema.TeeChart.Drawing.Aspect,System.Drawing.Rectangle,System.Int32)">
+            <summary>
+            Initialise new rendering environment for TeeChart OpenGL Canvas
+            </summary>
+            <param name="graphics"><see cref="T:System.Drawing.Graphics"/></param>
+            <param name="a">Chart Aspect, Steema.TeeChart.Aspect</param>
+            <param name="r">Chart rectangle</param>
+            <param name="MaxDepth">Not used</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DeleteFonts">
+            <summary>
+            Delete Font list. Internal use when re-initialising Font descriptions
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.SetTextAlign(System.Drawing.StringAlignment)">
+            <summary>
+            Text Alignment
+            </summary>
+            <param name="a"><see cref="T:System.Drawing.StringAlignment"/></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.TextOut(System.Int32,System.Int32,System.String)">
+            <summary>
+            Output text to Chart Canvas
+            </summary>
+            <param name="x">x pixel location</param>
+            <param name="y">y pixel location</param>
+            <param name="text">text string</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.TextOut(System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>
+            Output text to Chart Canvas at Z depth
+            </summary>
+            <param name="x">x pixel location</param>
+            <param name="y">y pixel location</param>
+            <param name="z">z pixel depth location</param>
+            <param name="text">text string</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Quadric">
+            <summary>
+            Handle to Quadric multi-faceted object
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Surface3D(Steema.TeeChart.Drawing.SurfaceStyle,System.Boolean,System.Int32,System.Int32,Steema.TeeChart.Styles.Surface)">
+            <summary>
+            Render multi-cell surface
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DrawCells(System.Int32,System.Int32,System.Boolean,Steema.TeeChart.Styles.Surface)">
+            <summary>
+            Draw Surface cells
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Plane(System.Drawing.Point,System.Drawing.Point,System.Drawing.Point,System.Drawing.Point,System.Int32)">
+            <summary>
+            Draw Plane
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Plane(System.Drawing.Point,System.Drawing.Point,System.Int32,System.Int32)">
+            <summary>
+            Draws a polygon (Point p1, Point p2) at Z depth offset.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.StartBlending(System.Double)">
+            <summary>
+            Start transparency blending for Brush
+            </summary>
+            <param name="transparency"></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.EndBlending">
+            <summary>
+            End transparency blending for Brush
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.SetShininess(System.Double)">
+            <summary>
+            Internal use. Set Surface shininess value.
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.SetDrawStyle(Steema.TeeChart.Drawing.SurfaceStyle)">
+            <summary>
+            Set DrawStyle.<seealso cref="T:Steema.TeeChart.Drawing.SurfaceStyle"/>
+            </summary>
+            <param name="csStyle"></param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Arc(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Not implemented in this release.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Arc(System.Int32,System.Int32,System.Int32,System.Int32,System.Single,System.Single)">
+            <summary>
+            Not implemented in this release.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Arrow(System.Boolean,System.Drawing.Point,System.Drawing.Point,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Draws a line with an arrow head of ArrowWidth and ArrowHeight dimensions in pixels.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.ClipEllipse(System.Drawing.Rectangle)">
+            <summary>
+            Creates a Elliptical Windows GDI clipping region.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.ClipRectangle(System.Drawing.Rectangle)">
+            <summary>
+            Creates a rectangular Windows GDI clipping region.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.ClipPolygon(System.Drawing.Point[])">
+            <summary>
+            Creates a Polygonal Windows GDI clipping region.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Cube(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            Draws a Cube.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DoDrawString(System.Int32,System.Int32,System.String,Steema.TeeChart.Drawing.ChartBrush)">
+            <summary>
+            draws text string at x,y location
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DrawString(System.String)">
+            draw a string at the current origin. with a call to glCallLists. 
+            <summary>
+            draws text string at current location.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Push">
+             save the current state and update it so font could work
+            
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Pop">
+            restore initial state 
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Draw(System.Int32,System.Int32,System.Drawing.Image)">
+            <summary>
+            Not implemented in this version.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Draw(System.Drawing.Rectangle,System.Drawing.Image,System.Boolean)">
+            <summary>
+            Not implemented in this version.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DrawBeziers(System.Drawing.Point[])">
+            <summary>
+            Draws Bézier splines for the Point array p at displacement z
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Sphere(System.Int32,System.Int32,System.Int32,System.Double)">
+            <summary>
+            Plots sphere.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.SphereEnh(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            See <see cref="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Sphere(System.Int32,System.Int32,System.Int32,System.Double)"/>
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.EllipseEnh(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            See <see cref="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Ellipse(System.Int32,System.Int32,System.Int32,System.Int32)"/>
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.EraseBackground(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Not implemented.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.FillRectangle(System.Drawing.Brush,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Draw Filled Rectangle
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.InternalCylinder(System.Boolean,System.Drawing.Rectangle,System.Int32,System.Int32,System.Boolean,System.Int32)">
+            <summary>
+            Internal use only.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.VerticalLine(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Vertical Line at x pixel displacement from top to bottom y locations.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Line(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Line from x0,y0 to x1,y1 pixel locations at z depth.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Line(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Line from x0,y0 to x1,y1 pixel locations.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.LineTo(System.Int32,System.Int32)">
+            <summary>
+            Line from current location to new x,y co-ordinate.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.LineTo(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Line from current location to new x,y,z co-ordinate.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.MoveTo(System.Int32,System.Int32)">
+            <summary>
+            Sets the value of PenPos to x and y co-ordinates (eg. before calling LineTo).
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.MoveTo(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Sets the value of PenPos to x,y and z co-ordinates (eg. before calling LineTo).
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.MoveTo(System.Drawing.Point,System.Int32)">
+            <summary>
+            Sets the value of PenPos to an x,y Point location at z depth (eg. before calling LineTo).
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Calc3DPos(System.Drawing.Point@,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Calculates and returns the XY position in pixels of the point p, XYZ 3D coordinate.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.DrawPath(System.Drawing.Pen,System.Drawing.Drawing2D.GraphicsPath)">
+            <summary>
+            Draws a GraphicsPath. 
+            </summary>
+            <param name="pen">Pen that determines the color, width, and style of the path. </param>
+            <param name="path">GraphicsPath to draw.</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Pie(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Double,System.Double,System.Boolean,System.Boolean,System.Int32,System.Boolean)">
+            <summary>
+            Plot Pie
+            </summary>
+            <param name="xCenter">Pie Pixel x centre</param>
+            <param name="yCenter">Pie Pixel y centre</param>
+            <param name="xRadius">Pie x radius (pixels)</param>
+            <param name="yRadius">Pie y radius (pixels)</param>
+            <param name="z0">Front plane depth (pixels)</param>
+            <param name="z1">Back plane depth (pixels)</param>
+            <param name="startAngle">Start angle for segmented Pie</param>
+            <param name="endAngle">End angle for segmented Pie</param>
+            <param name="darkSides">Darken sides on 3D pie</param>
+            <param name="drawSides">Draw sides on 3D Pie</param>
+            <param name="donutPercent">Size of Donut hole</param>
+            <param name="lowerPie">Plot lower Pie on 3D Pie</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.Pyramid(System.Boolean,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            Draws a vertical or horizontal Pyramid with optional dark shaded sides.
+            </summary>       
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.TextWidth(System.String)">
+            <summary>
+            Returns the horizontal text size in pixels of ChartFont f.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.GraphicsGL.TextHeight(System.String)">
+            <summary>
+            Returns the vertical size in pixels of the text string.
+            </summary>
+            <returns>Height in pixels of the text string.</returns>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.GraphicsGL.SupportsFullRotation">
+            <summary>
+            OpenGL Canvas can do rotation and elevation of more than 90 degree.
+            </summary>
+        </member>
+        <member name="T:Steema.TeeChart.Drawing.GL.OpenGL">
+            <summary>
+            The OpenGL class wraps OpenGL 3D library.
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.OpenGL.graphicsGDI">
+            <summary>
+            This is the graphics object used to draw to the GDI Bitmap.
+            </summary>
+        </member>
+        <member name="F:Steema.TeeChart.Drawing.GL.OpenGL.bitmapGDI">
+            <summary>
+            This is the bitmap object used to for GDI drawing.
+            </summary>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.OpenGL.Create(System.Int32,System.Int32)">
+            <summary>
+            Generate drawing Canvas to which to plot Chart GL instructions
+            </summary>
+            <param name="width">Chart Width</param>
+            <param name="height">Chart Height</param>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.OpenGL.CreateDIB(System.Int32,System.Int32,System.UInt32)">
+            <summary>
+            Create Device Independant Bitmap for rendering
+            </summary>
+            <param name="width">Bitmap Width</param>
+            <param name="height">Bitmap Height</param>
+            <param name="bitCount">ColorBits</param>
+            <returns></returns>
+        </member>
+        <member name="M:Steema.TeeChart.Drawing.GL.OpenGL.SetPixelFormat(System.UInt32)">
+            <summary>
+            This function sets the pixel format of the underlying bitmap.
+            </summary>
+            <param name="bitCount">The bitcount.</param>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.OpenGL.HBitmap">
+            <summary>
+            Image handle
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.OpenGL.Width">
+            <summary>
+            Image width
+            </summary>
+        </member>
+        <member name="P:Steema.TeeChart.Drawing.GL.OpenGL.Height">
+            <summary>
+            Image height
+            </summary>
+        </member>
+    </members>
+</doc>

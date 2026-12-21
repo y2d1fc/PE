@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.FormationPressure.GraphView.PlotSeries, RWeb6.FormationPressure" table="WLPView_PlotSeries">
+		<id name="ID" column="PVSAuto" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+		<many-to-one name="Plot" class="RWeb6.BO.FormationPressure.GraphView.Plot, RWeb6.FormationPressure" column="PVPAuto" cascade="none" />
+    <many-to-one name="DataLabelFont" class="RWeb6.BO.FormationPressure.GraphView.Font, RWeb6.FormationPressure" column="DataLabelFontID" cascade="all" not-null="false" />
+    <property column="SeriesID" name="SeriesID" />
+		<property column="DataLabelContents" name="DataLabelContents" />
+		<property column="DataLabelHzPos" name="DataLabelHzPos" />
+		<property column="DataLabelVtPos" name="DataLabelVtPos" />
+		<property column="LineColor" name="LineColor" />
+		<property column="LineSize" name="LineSize" />
+		<property column="LineStyle" name="LineStyle" />
+		<property column="Locked" name="Locked" />
+		<property column="MarkerBorder" name="MarkerBorder" />
+		<property column="MarkerBorderColor" name="MarkerBorderColor" />
+		<property column="ScaleMaxX" name="ScaleMaxX" />
+		<property column="ScaleMinX" name="ScaleMinX" />
+		<property column="ScaleXReverse" name="ScaleXReverse" />
+		<property column="SeriesLabel" name="SeriesLabel" />
+		<property column="SeriesShape" name="SeriesShape" />
+		<property column="SeriesShapeColor" name="SeriesShapeColor" />
+		<property column="SeriesShapeSize" name="SeriesShapeSize" />
+		<property column="ShowDataLabel" name="ShowDataLabel" />
+		<property column="ShowInLegend" name="ShowInLegend" />
+		<property column="ShowLine" name="ShowLine" />
+		<property column="ShowMarkers" name="ShowMarkers" />
+		<property column="ShowTrendLine" name="ShowTrendLine" />
+		<property column="SpecialSeries" name="SpecialSeries" />
+		<property column="TrendA_X" name="TrendA_X" />
+		<property column="TrendA_Y" name="TrendA_Y" />
+		<property column="TrendB_X" name="TrendB_X" />
+		<property column="TrendB_Y" name="TrendB_Y" />
+		<property column="TrendForecastBack" name="TrendForecastBack" />
+		<property column="TrendForecastFore" name="TrendForecastFore" />
+		<property column="TrendlineColor" name="TrendlineColor" />
+		<property column="TrendlineLabel" name="TrendlineLabel" />
+		<property column="TrendlineSize" name="TrendlineSize" />
+		<property column="TrendlineStyle" name="TrendlineStyle" />
+		<property column="Visible" name="Visible" />
+		<property column="CanShift" name="CanShift" />
+		<component name="ShiftDepth" class="RWeb6.FW.Units.QtyTVDepth, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="ShiftDepth" />		
+		</component>
+		<component name="ShiftPressure" class="RWeb6.FW.Units.QtyPressure, RWeb6.FW.Units">
+			<property name="SIValue" type="Double" column="ShiftPressure" />		
+		</component>		
+	</class>
+</hibernate-mapping>

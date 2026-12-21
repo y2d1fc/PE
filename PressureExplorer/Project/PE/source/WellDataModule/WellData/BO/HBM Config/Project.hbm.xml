@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.0">
+	<class name="RWeb6.BO.WellData.Project, RWeb6.WellData" table="Well_Projects" dynamic-update="false">
+		<id name="ID" column="Project_ID" unsaved-value="{00000000-0000-0000-0000-000000000000}">
+			<generator class="guid"/>
+		</id>
+    <many-to-one name="Logo" class="RWeb6.FW.Administration.Logo, RWeb6.FW.Administration" column="LogoID" cascade="none" />
+		<property name="ProjectName" column="Project_Name" />
+		<property name="ProjectUnitsID" column="Project_Units_ID" />
+		<property name="ProjectOwner" column="Project_Owner" />
+		<property name="ProjectDatumID" column="Project_Datum_ID" />
+		<property name="ProjectSpheriodID" column="Project_Spheriod_ID" />
+		<property name="AccountCode" column="Account_Code" />
+		<property name="ProjectRemarks" column="Project_Remarks" />
+		<property name="DateCreated" column="Date_Created" type="DateTime" />
+		<property name="DateModified" column="Date_Modified" type="DateTime" />
+		<property name="CreatedBy" column="Created_By" />
+		<property name="ModifiedBy" column="Modified_By" />
+		<bag name="Wells" order-by="Well asc" lazy="true" inverse="true">
+			<key column="Project_ID" />			
+			<one-to-many class="RWeb6.BO.WellData.Well, RWeb6.WellData" />			
+		</bag>	
+	</class>
+</hibernate-mapping>
